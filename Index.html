@@ -1,0 +1,678 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>nanti. — Today, for Tomorrow.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#879B85;--dg:#435B49;--iv:#F7F6F0;--mb:#AABCC5;--bg:#E8DDCA;--inc:#5E8A64;--exp:#B5654A;--ink:#2B3A2F;--mut:#7A8478;--bd:#E7E4D9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--iv);font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding:20px 18px 110px;background:var(--iv)}
+@media(min-width:700px){body{background:#EDEADF}#app{box-shadow:0 0 0 1px var(--bd),0 24px 60px rgba(67,91,73,.08)}}
+.sf,h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600}
+h1{font-size:26px;letter-spacing:-.3px}h2{font-size:20px}
+.mu{color:var(--mut);font-size:12px}.ci{color:var(--inc)}.ce{color:var(--exp)}
+.c{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(67,91,73,.05),0 6px 18px rgba(67,91,73,.04)}
+.g{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.sp{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--bg);color:var(--dg);display:grid;place-items:center;font:600 16px Fraunces,Georgia,serif;border:0}
+.bal{background:var(--dg);color:#fff;border-radius:24px;padding:22px;border:0}
+.bal .n{font:600 34px/1.1 Fraunces,Georgia,serif;margin:6px 0 14px;letter-spacing:-.5px}
+.pill{display:inline-block;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:99px;font-size:12px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
+.sec a{color:var(--dg);font-weight:600;font-size:13px;background:none;border:0;cursor:pointer;font-family:inherit}
+.b{height:48px;border-radius:14px;border:1px solid transparent;font:600 14px Inter,sans-serif;cursor:pointer;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.b.p{background:var(--dg);color:#fff}.b.s{background:#fff;border-color:var(--bd);color:var(--dg)}.b.d{background:var(--exp);color:#fff}
+.b.i{background:#E4EDE3;color:#3F6B46}.b.e{background:#F3E3DC;color:#99503A}
+.bar{height:8px;border-radius:9px;background:#EFEDE3;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:var(--sage);border-radius:9px}
+.milestones{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.milestone{font-size:10px;font-weight:600;padding:4px 8px;border-radius:99px;background:#F0EEE6;color:var(--mut);border:1px solid var(--bd)}.milestone.reached{background:#E7EFE5;color:var(--dg);border-color:#D6E2D4}.milestone.next{border-style:dashed;color:var(--dg)}
+.ch{display:flex;align-items:flex-end;justify-content:space-between;height:124px;margin-top:14px}
+.ch div{flex:1;text-align:center}.ch .bs{height:100px;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+.ch .bs i{width:11px;border-radius:5px 5px 2px 2px;display:block}.ch small{font-size:11px;color:var(--mut)}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mut)}.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.r{display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--bd);cursor:pointer;width:100%;background:none;text-align:left;font:inherit;color:inherit;min-height:60px}
+.r:last-child{border-bottom:0}.r .t{flex:1;min-width:0}.r .t b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ri{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ri.i{background:#E4EDE3;color:var(--inc)}.ri.e{background:#F3E3DC;color:var(--exp)}
+.gh{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);padding:14px 0 2px;font-weight:600}
+.in{width:100%;height:48px;border:1px solid var(--bd);background:#fff;border-radius:14px;padding:0 14px;font:inherit;color:inherit;outline:none}
+.in:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(135,155,133,.2)}
+.srch{position:relative}.srch svg{position:absolute;left:14px;top:13px;color:var(--mut)}.srch .in{padding-left:42px}
+.fl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0 8px}.fl .in{height:42px;padding:0 8px;font-size:13px}.fl2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.fl2 .in{height:42px;padding:0 9px;font-size:13px}
+.em{text-align:center;color:var(--mut);padding:30px 10px}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:14px 0 6px}
+.seg{display:flex;background:#EFEDE3;border-radius:14px;padding:4px}.seg button{flex:1;height:40px;border:0;border-radius:11px;background:none;font:600 14px Inter,sans-serif;color:var(--mut);cursor:pointer}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}.seg .on.i{color:var(--inc)}.seg .on.e{color:var(--exp)}
+.amt{position:relative}.amt span{position:absolute;left:14px;top:13px;font-weight:600;color:var(--mut)}.amt .in{padding-left:44px;font-size:18px;font-weight:600}
+#sheet{position:fixed;inset:0;display:none;z-index:50}#sheet.open{display:block}
+.bd{position:absolute;inset:0;background:rgba(43,58,47,.35)}
+.sh{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,480px);background:var(--iv);border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+.sh.dlg{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:22px;width:min(88%,340px);padding-bottom:20px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.xb{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.wd{font-style:normal;font-size:11px;color:var(--mut);padding:6px 0;font-weight:600}
+.dy{height:46px;border:0;background:none;border-radius:14px;font:500 14px Inter,sans-serif;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.dy.td{font-weight:700;color:var(--dg);box-shadow:inset 0 0 0 1px var(--sage)}.dy.sel{background:var(--dg);color:#fff}
+.dots{display:flex;gap:3px;height:6px}.dots u{width:6px;height:6px;border-radius:50%}.gi{background:var(--inc)}.ge{background:var(--exp)}.gd{background:var(--sage)}
+.dy.sel .gi{background:#B9DDB9}.dy.sel .ge{background:#F0B8A4}
+.gl{cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.tg{width:48px;height:28px;border-radius:99px;border:0;background:#D9D6C9;position:relative;cursor:pointer;flex:none}
+.tg:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tg.on{background:var(--sage)}.tg.on:after{left:23px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);background:#fff;border-top:1px solid var(--bd);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:20}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 11px Inter,sans-serif;color:var(--mut);min-height:50px;cursor:pointer}
+nav .ic{padding:4px 16px;border-radius:14px;display:flex}nav .on{color:var(--dg);font-weight:600}nav .on .ic{background:rgba(135,155,133,.24)}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap}#toast.s{opacity:1}
+
+/* v1.40 responsive polish */
+html{width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;min-width:0;overflow-x:hidden}
+#app{width:100%;min-width:0;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;max-width:100%}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+input,select,textarea{min-width:0}
+.c,.bal,.sh{min-width:0;overflow-wrap:anywhere}
+.sp,.sec,.top,.hd{min-width:0;flex-wrap:wrap}
+.sp>*{min-width:0}
+.b{max-width:100%;white-space:normal;text-align:center}
+.fl,.fl2{min-width:0}
+.fl .in,.fl2 .in{min-width:0;width:100%}
+.ch{min-width:0}
+nav{padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
+nav button{min-width:0;padding-left:2px;padding-right:2px}
+nav .ic{padding-left:clamp(8px,3vw,16px);padding-right:clamp(8px,3vw,16px)}
+#toast{max-width:calc(100vw - 28px);white-space:normal;text-align:center;overflow-wrap:anywhere}
+@media(max-width:360px){
+ #app{padding-left:12px;padding-right:12px;padding-bottom:104px}
+ .c{padding:13px;border-radius:17px}
+ h1{font-size:23px}
+ .bal{padding:18px}
+ .bal .n{font-size:29px}
+ .fl{grid-template-columns:1fr 1fr}
+ .fl>:last-child:nth-child(odd){grid-column:1/-1}
+ .b{padding-left:12px;padding-right:12px;font-size:13px}
+ nav button{font-size:10px}
+ .dy{height:42px;font-size:13px}
+}
+@media(min-width:481px){
+ #app{min-height:100vh}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+</style></head><body>
+<div id="app"></div><nav id="nav"></nav><div id="sheet"></div><div id="toast"></div>
+<script>
+const localDateString=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`};
+const NOW=new Date(),TODAY=localDateString(NOW),MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const CI=['Salary','Freelance','Gift','Other'],CE=['Food','Transport','Bills','Shopping','Health','Other'];
+const CHALLENGE_CATEGORIES=['Emergency','Education','Technology','Travel','Personal','Other'];
+let challengeCategoryFilter='All',challengeArchiveView='active';
+let customIncomeCats=[],customExpenseCats=[];
+const $=s=>document.querySelector(s);
+const I=(p,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/>',goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',up:'<path d="M12 19V5m-6 6 6-6 6 6"/>',down:'<path d="M12 5v14m-6-6 6 6 6-6"/>',l:'<path d="m15 6-6 6 6 6"/>',r:'<path d="m9 6 6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
+const STORAGE_KEY='nanti.app.v1';
+let T=[
+{id:1,type:'i',amt:8500000,cat:'Salary',date:'2026-12-01',desc:'Monthly salary'},
+{id:2,type:'e',amt:1200000,cat:'Bills',date:'2026-12-01',desc:'Boarding house rent'},
+{id:3,type:'e',amt:45000,cat:'Food',date:'2026-12-02',desc:'Nasi goreng & es teh'},
+{id:4,type:'e',amt:18000,cat:'Transport',date:'2026-12-02',desc:'Commuter line top-up'},
+{id:5,type:'i',amt:750000,cat:'Freelance',date:'2026-12-03',desc:'Logo design project'},
+{id:6,type:'e',amt:128000,cat:'Shopping',date:'2026-12-03',desc:'Notebook & pens'},
+{id:7,type:'e',amt:62000,cat:'Food',date:'2026-12-04',desc:'Groceries at Indomaret'},
+{id:8,type:'e',amt:350000,cat:'Bills',date:'2026-12-04',desc:'Internet & electricity'},
+{id:9,type:'e',amt:25000,cat:'Transport',date:'2026-12-04',desc:'Ojek online ride'},
+{id:10,type:'i',amt:8500000,cat:'Salary',date:'2026-11-01',desc:'Monthly salary'},
+{id:11,type:'e',amt:1200000,cat:'Bills',date:'2026-11-01',desc:'Boarding house rent'},
+{id:12,type:'e',amt:340000,cat:'Food',date:'2026-11-08',desc:'Weekend dining out'},
+{id:13,type:'i',amt:500000,cat:'Gift',date:'2026-11-14',desc:'Birthday gift from family'},
+{id:14,type:'e',amt:275000,cat:'Health',date:'2026-11-17',desc:'Pharmacy & vitamins'},
+{id:15,type:'i',amt:1200000,cat:'Freelance',date:'2026-11-20',desc:'Website mockup project'},
+{id:16,type:'e',amt:450000,cat:'Shopping',date:'2026-11-22',desc:'Sneakers'},
+{id:17,type:'e',amt:95000,cat:'Transport',date:'2026-11-25',desc:'Intercity train ticket'},
+{id:18,type:'e',amt:180000,cat:'Food',date:'2026-11-28',desc:'Monthly groceries'}];
+let G=[
+{name:'Emergency Fund',target:30000000,saved:18000000,date:'2027-06-30',desc:'Six months of living costs, kept safe.'},
+{name:'New Laptop',target:18000000,saved:7200000,date:'2027-03-31',desc:'A reliable laptop for freelance work.'},
+{name:'Personal Savings',target:10000000,saved:6400000,date:'2027-12-31',desc:'A steady stash for whatever comes.'},
+{name:'Future Plans',target:50000000,saved:9500000,date:'2028-12-31',desc:'Further studies or a first home deposit.'}];
+let R=[],C=[],P={hide:false,notif:true,weekly:true,lock:false,goalAlerts:true},tab='home',F={q:'',type:'all',cat:'all',range:'all',from:'',to:'',sort:'new'},cm={y:NOW.getFullYear(),m:NOW.getMonth()},sel=TODAY,ft='e',eid=null,nid=100,openingBalance=22400000;
+function saveData(){
+ try{
+  const data={version:1,T,G,R,C,P,nid,openingBalance,customIncomeCats,customExpenseCats,savedAt:new Date().toISOString()};
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  return true;
+ }catch(e){
+  console.error('Could not save data:',e);
+  toast('Data gagal disimpan di perangkat ini');
+  return false;
+ }
+}
+function loadData(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(!raw)return false;
+  const data=JSON.parse(raw);
+  if(!Array.isArray(data.T)||!Array.isArray(data.G))throw new Error('Format data tidak valid');
+  T=data.T;
+  G=data.G;
+  R=Array.isArray(data.R)?data.R:[];
+  C=Array.isArray(data.C)?data.C:[];
+  customIncomeCats=Array.isArray(data.customIncomeCats)?data.customIncomeCats.filter(x=>typeof x==='string'):[];
+  customExpenseCats=Array.isArray(data.customExpenseCats)?data.customExpenseCats.filter(x=>typeof x==='string'):[];
+  P={...P,...(data.P||{})};
+  nid=Number(data.nid)||Math.max(100,...T.map(x=>Number(x.id)||0))+1;
+  openingBalance=Number(data.openingBalance??22400000);
+  return true;
+ }catch(e){
+  console.error('Could not load saved data:',e);
+  toast('Data tersimpan tidak dapat dibaca');
+  return false;
+ }
+}
+const fmt=n=>'Rp '+Math.abs(Math.round(n)).toLocaleString('id-ID');
+const hb=n=>P.hide?'Rp ••••••':fmt(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sum=(a,t)=>a.filter(x=>x.type==t).reduce((s,x)=>s+x.amt,0);
+const inM=(x,y,m)=>x.date.startsWith(y+'-'+String(m+1).padStart(2,'0'));
+const dl=d=>{const dt=new Date(d+'T00:00:00'),yest=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()-1);return d==TODAY?'Today':d==localDateString(yest)?'Yesterday':dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
+const fd=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const srt=a=>[...a].sort((x,y)=>y.date.localeCompare(x.date)||y.id-x.id);
+const row=x=>`<button class="r" onclick="det(${x.id})"><span class="ri ${x.type}">${I(x.type=='i'?IC.up:IC.down,18)}</span><span class="t"><b>${esc(x.desc)}</b><span class="mu">${esc(x.cat)} · ${dl(x.date)}</span></span><b class="${x.type=='i'?'ci':'ce'}">${x.type=='i'?'+':'−'}${hb(x.amt)}</b></button>`;
+function toast(m){const t=$('#toast');t.textContent=m;t.className='s';clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',2000)}
+function sh(h,dlg){$('#sheet').innerHTML=`<div class="bd" onclick="cl()"></div><div class="sh ${dlg?'dlg':''}">${h}</div>`;$('#sheet').className='open'}
+function cl(){$('#sheet').className=''}
+function go(t){tab=t;render();scrollTo(0,0)}
+function render(){
+ $('#nav').innerHTML=[['home','Home','home'],['tx','Transactions','list'],['cal','Calendar','cal'],['goals','Goals','goal'],['prof','Profile','user']].map(n=>`<button class="${tab==n[0]?'on':''}" onclick="go('${n[0]}')"><span class="ic">${I(IC[n[2]])}</span>${n[1]}</button>`).join('');
+ ({home,tx,cal,goals,prof})[tab]()}
+function home(){
+ const cy=NOW.getFullYear(),cmth=NOW.getMonth(),mt=T.filter(x=>inM(x,cy,cmth)),inc=sum(mt,'i'),ex=sum(mt,'e'),net=inc-ex,bal=openingBalance+sum(T,'i')-sum(T,'e'),pc=Math.max(0,Math.min(100,Math.round(net/8e6*100)));
+ const goalTotal=G.reduce((n,x)=>n+(Number(x.saved)||0),0),goalTarget=G.reduce((n,x)=>n+(Number(x.target)||0),0),goalPreview=G.slice().sort((a,b)=>(b.target?b.saved/b.target:0)-(a.target?a.saved/a.target:0)).slice(0,2);
+ const d=Array.from({length:6},(_,i)=>{const dt=new Date(cy,cmth-5+i,1),y=dt.getFullYear(),m=dt.getMonth(),items=T.filter(x=>inM(x,y,m));return{l:MN[m].slice(0,3),i:sum(items,'i'),e:sum(items,'e')}}),mx=Math.max(1,...d.map(v=>Math.max(v.i,v.e)));
+ $('#app').innerHTML=`<div class="top"><div><div class="mu">Good evening.</div><h1>nanti<span style="color:var(--sage)">.</span></h1></div><button class="av" onclick="go('prof')">N</button></div>
+ <div class="bal"><div class="sp"><span style="opacity:.8;font-size:13px">Total savings</span><span class="pill">${MN[cmth]} ${cy}</span></div><div class="n">${hb(bal)}</div><div style="font-size:12px;opacity:.75">Today, for Tomorrow.</div></div>
+ <div class="g g2" style="margin-top:12px"><button class="b i" style="height:52px" onclick="txForm(null,null,'i')">${I(IC.plus,18)}Add Income</button><button class="b e" style="height:52px" onclick="txForm(null,null,'e')">${I(IC.plus,18)}Add Expense</button></div>
+ <div class="g g2" style="margin-top:12px"><div class="c"><div class="mu">Income this month</div><b class="ci" style="font-size:17px">${hb(inc)}</b></div><div class="c"><div class="mu">Expenses this month</div><b class="ce" style="font-size:17px">${hb(ex)}</b></div></div>
+ <div class="c" style="margin-top:12px"><div class="sp"><b>Savings progress</b><b class="sf">${pc}%</b></div><div class="bar"><i style="width:${pc}%"></i></div><div class="mu">${hb(net)} saved of ${fmt(8e6)} monthly target</div></div>
+ <div class="sec"><h2>Monthly overview</h2></div>
+ <div class="c"><div class="lg"><span><i style="background:var(--sage)"></i>Income</span><span><i style="background:var(--exp);opacity:.75"></i>Expenses</span></div>
+ <div class="ch">${d.map(v=>`<div><div class="bs"><i style="height:${v.i/mx*100}%;background:var(--sage)"></i><i style="height:${v.e/mx*100}%;background:var(--exp);opacity:.75"></i></div><small>${v.l}</small></div>`).join('')}</div></div>
+ <div class="sec"><h2>Savings goals</h2><a onclick="go('goals')">See all</a></div>
+ <div class="c" style="padding:14px 16px"><div class="sp"><div><div class="mu">Total allocated</div><b class="sf" style="font-size:21px">${hb(goalTotal)}</b></div><div style="text-align:right"><div class="mu">Active goals</div><b class="sf" style="font-size:21px">${G.length}</b></div></div>
+ ${goalPreview.length?goalPreview.map(x=>{const gp=x.target>0?Math.min(100,Math.round(x.saved/x.target*100)):0;return `<div style="margin-top:14px"><div class="sp"><b style="font-weight:500">${esc(x.name)}</b><span class="mu">${gp}%</span></div><div class="bar"><i style="width:${gp}%"></i></div><div class="mu">${hb(x.saved)} of ${hb(x.target)}</div></div>`}).join(''):'<div class="em" style="padding:18px 0 4px">No savings goals yet.</div>'}
+ </div>
+ ${goalReminderPanel()}
+ <div class="sec"><h2>Recent</h2><a onclick="go('tx')">See all</a></div>
+ <div class="c" style="padding:4px 16px">${srt(T).slice(0,4).map(row).join('')||'<div class="em">No transactions yet.</div>'}</div>`}
+
+function goalReminderPanel(){
+ if(P.goalAlerts===false)return '';
+ const active=G.filter(x=>Number(x.saved)<Number(x.target)).map(x=>{
+  const due=new Date(String(x.date)+'T00:00:00');
+  const today=new Date(TODAY+'T00:00:00');
+  const days=Math.round((due-today)/86400000);
+  return {...x,days};
+ }).filter(x=>x.days<=7).sort((a,b)=>a.days-b.days).slice(0,4);
+ if(!active.length)return '';
+ const label=x=>x.days<0?`${Math.abs(x.days)} days overdue`:x.days===0?'Due today':`Due in ${x.days} days`;
+ return `<div class="sec"><h2>Goal reminders</h2><span class="mu">Next 7 days</span></div><div class="c" style="padding:4px 16px">${active.map(x=>`<div class="r" style="cursor:default"><span class="t"><b>${esc(x.name)}</b><span class="mu">${label(x)} · ${fd(x.date)}</span></span><span class="mu">${Math.min(100,Math.round((Number(x.saved)||0)/(Number(x.target)||1)*100))}%</span></div>`).join('')}<button class="b s" style="width:100%;margin:10px 0" onclick="go('goals')">View savings goals</button></div>`;
+}
+function tx(){
+ const all=[...new Set([...CI,...CE,...customIncomeCats,...customExpenseCats])];
+ $('#app').innerHTML=`<div class="top"><h1>Transactions</h1><button class="b p" style="height:42px" onclick="txForm()">${I(IC.plus,18)}Add</button></div>
+ <div class="srch"><span>${I(IC.search,18)}</span><input class="in" placeholder="Search transactions" value="${esc(F.q)}" oninput="F.q=this.value;drawList()"></div>
+ <div class="fl"><select class="in" onchange="F.type=this.value;drawList()">${[['all','All types'],['i','Income'],['e','Expense']].map(o=>`<option value="${o[0]}" ${F.type==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+ <select class="in" onchange="F.cat=this.value;drawList()"><option value="all">All categories</option>${all.map(c=>`<option ${F.cat==c?'selected':''}>${c}</option>`).join('')}</select>
+ <select class="in" onchange="F.range=this.value;drawList()">${[['all','All time'],['month','This month'],['30','Last 30 days']].map(o=>`<option value="${o[0]}" ${F.range==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+ <div class="fl2"><input class="in" type="date" aria-label="From date" value="${F.from||''}" onchange="F.from=this.value;drawList()"><input class="in" type="date" aria-label="To date" value="${F.to||''}" onchange="F.to=this.value;drawList()"></div>
+ <div class="fl2"><select class="in" onchange="F.sort=this.value;drawList()"><option value="new" ${F.sort==='new'?'selected':''}>Newest first</option><option value="old" ${F.sort==='old'?'selected':''}>Oldest first</option><option value="high" ${F.sort==='high'?'selected':''}>Highest amount</option><option value="low" ${F.sort==='low'?'selected':''}>Lowest amount</option></select><div class="mu" style="display:flex;align-items:center;padding-left:4px">Custom date range (optional)</div></div><div id="list"></div>`;drawList()}
+function resetTxFilters(){F={q:'',type:'all',cat:'all',range:'all',from:'',to:'',sort:'new'};tx()}
+function drawList(){
+ const filtered=T.filter(x=>(F.type==='all'||x.type===F.type)&&(F.cat==='all'||x.cat===F.cat)&&(!F.q||(String(x.desc)+' '+String(x.cat)).toLowerCase().includes(F.q.toLowerCase()))&&(F.range==='all'||(F.range==='month'?inM(x,NOW.getFullYear(),NOW.getMonth()):x.date>=localDateString(new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()-29))))&&(!F.from||x.date>=F.from)&&(!F.to||x.date<=F.to));
+ const sorters={new:(a,b)=>b.date.localeCompare(a.date)||b.id-a.id,old:(a,b)=>a.date.localeCompare(b.date)||a.id-b.id,high:(a,b)=>b.amt-a.amt||b.date.localeCompare(a.date),low:(a,b)=>a.amt-b.amt||b.date.localeCompare(a.date)};
+ const a=filtered.sort(sorters[F.sort]||sorters.new),inc=sum(a,'i'),ex=sum(a,'e'),active=F.q||F.type!=='all'||F.cat!=='all'||F.range!=='all'||F.from||F.to||F.sort!=='new';
+ let h='',l='';a.forEach(x=>{if(x.date!==l){l=x.date;h+=`<div class="gh">${dl(x.date)}</div>`}h+=row(x)});
+ $('#list').innerHTML=`<div class="c" style="margin:12px 0;padding:12px 16px"><div class="sp"><b>${a.length} transaction${a.length===1?'':'s'}</b>${active?'<button class="a" onclick="resetTxFilters()">Clear filters</button>':''}</div><div class="g g2" style="margin-top:8px"><div><div class="mu">Income</div><b class="ci">${hb(inc)}</b></div><div><div class="mu">Expenses</div><b class="ce">${hb(ex)}</b></div></div></div>`+(h?`<div class="c" style="padding:4px 16px">${h}</div>`:'<p class="em">No transactions match your filters.</p>')}
+function cal(){
+ const{y,m}=cm,off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),mt=T.filter(x=>inM(x,y,m)),dd=T.filter(x=>x.date==sel);
+ let g=['M','T','W','T','F','S','S'].map(d=>`<i class="wd">${d}</i>`).join('')+'<i></i>'.repeat(off);
+ for(let d=1;d<=dim;d++){const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,L=T.filter(x=>x.date==ds);
+  const hasGoal=G.some(x=>x.date===ds&&Number(x.saved)<Number(x.target));
+  g+=`<button class="dy ${ds==sel?'sel':''} ${ds==TODAY?'td':''}" onclick="pick('${ds}')">${d}<span class="dots">${L.some(x=>x.type=='i')?'<u class="gi"></u>':''}${L.some(x=>x.type=='e')?'<u class="ge"></u>':''}${hasGoal?'<u class="gd"></u>':''}</span></button>`}
+ $('#app').innerHTML=`<div class="top"><h1>Calendar</h1></div>
+ <div class="c"><div class="sp" style="margin-bottom:8px"><button class="xb" onclick="mv(-1)">${I(IC.l,18)}</button><b class="sf" style="font-size:17px">${MN[m]} ${y}</b><button class="xb" onclick="mv(1)">${I(IC.r,18)}</button></div><div class="cal">${g}</div>
+ <div class="lg" style="margin-top:10px;justify-content:center"><span><i class="gi"></i>Income</span><span><i class="ge"></i>Expense</span><span><i class="gd"></i>Goal deadline</span></div></div>
+ <div class="g g2" style="margin-top:12px"><div class="c"><div class="mu">Income</div><b class="ci">${hb(sum(mt,'i'))}</b></div><div class="c"><div class="mu">Expenses</div><b class="ce">${hb(sum(mt,'e'))}</b></div></div>
+ ${goalDeadlineReport(y,m)}
+ ${monthlyReport(y,m)}
+ <div class="sec"><h2>${dl(sel)==='Today'||dl(sel)==='Yesterday'?dl(sel):dl(sel)}</h2><a onclick="txForm(null,'${sel}')">+ Add</a></div>
+ ${dd.length?`<div class="c" style="padding:4px 16px">${dd.map(row).join('')}</div>`:'<div class="c em">No transactions on this day.</div>'}`}
+function goalDeadlineReport(y,m){
+ const monthGoals=G.filter(x=>{const d=new Date(String(x.date)+'T00:00:00');return d.getFullYear()===y&&d.getMonth()===m}).sort((a,b)=>a.date.localeCompare(b.date));
+ const upcoming=G.filter(x=>x.date>=TODAY&&Number(x.saved)<Number(x.target)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+ const items=monthGoals.length?monthGoals.map(x=>{const p=x.target>0?Math.min(100,Math.round(x.saved/x.target*100)):0,done=Number(x.saved)>=Number(x.target),past=x.date<TODAY;const status=done?'Completed':past?'Past target date':x.date===TODAY?'Due today':'Due '+fd(x.date);return `<div style="padding:12px 0;border-bottom:1px solid var(--bd)"><div class="sp"><b style="font-weight:500">${esc(x.name)}</b><span class="mu">${status}</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="sp"><span class="mu">${p}% completed</span><span class="mu">${fd(x.date)}</span></div><div class="mu" style="margin-top:3px">${hb(x.saved)} of ${hb(x.target)}</div></div>`}).join(''):'<div class="em">No goal deadlines this month.</div>';
+ return `<div class="sec"><h2>Goal deadlines</h2><span class="mu">${monthGoals.length} ${monthGoals.length===1?'goal':'goals'}</span></div><div class="c" style="padding:4px 16px">${items}</div>${upcoming.length?`<div class="mu" style="margin-top:9px">Upcoming goals: ${upcoming.map(x=>esc(x.name)+' · '+fd(x.date)).join('  /  ')}</div>`:''}`;
+}
+function monthlyReport(y,m){
+ const a=T.filter(x=>inM(x,y,m)),inc=sum(a,'i'),ex=sum(a,'e'),net=inc-ex;
+ const cats=[...new Set(a.filter(x=>x.type=='e').map(x=>x.cat))].map(cat=>({cat,amt:a.filter(x=>x.type=='e'&&x.cat==cat).reduce((n,x)=>n+x.amt,0)})).sort((x,y)=>y.amt-x.amt);
+ const max=cats[0]?.amt||1,rate=inc>0?Math.round(net/inc*100):0;
+ const trend=Array.from({length:6},(_,i)=>{const d=new Date(y,m-5+i,1),yy=d.getFullYear(),mm=d.getMonth(),items=T.filter(x=>inM(x,yy,mm));return {label:MN[mm].slice(0,3),income:sum(items,'i'),expense:sum(items,'e')}});
+ const trendMax=Math.max(1,...trend.flatMap(x=>[x.income,x.expense]));
+ const trendUI=trend.map(x=>`<div style="flex:1;min-width:0;text-align:center"><div style="height:104px;display:flex;align-items:flex-end;justify-content:center;gap:4px;border-bottom:1px solid var(--bd);padding:0 2px"><i title="Income" style="display:block;width:35%;height:${x.income/trendMax*100}%;min-height:${x.income?3:0}px;background:var(--sage);border-radius:4px 4px 0 0"></i><i title="Expenses" style="display:block;width:35%;height:${x.expense/trendMax*100}%;min-height:${x.expense?3:0}px;background:var(--exp);border-radius:4px 4px 0 0"></i></div><small class="mu">${x.label}</small></div>`).join('');
+ return `<div class="sec"><h2>Monthly report</h2><button class="b s" style="height:34px;padding:0 11px" onclick="exportMonthlyCSV(${y},${m})">Export CSV</button></div>
+ <div class="c"><div class="sp"><span class="mu">Net cash flow</span><b class="${net>=0?'ci':'ce'}">${hb(net)}</b></div>
+ <div class="g g2" style="margin-top:14px"><div><div class="mu">Savings rate</div><b class="sf" style="font-size:22px">${P.hide?'•••':rate+'%'}</b></div><div><div class="mu">Transactions</div><b class="sf" style="font-size:22px">${a.length}</b></div></div>
+ <div class="bar"><i style="width:${Math.max(0,Math.min(100,rate))}%"></i></div>
+ <div class="mu">${inc===0?'No income recorded this month.':net>=0?'Income remaining after expenses.':'Expenses are higher than income this month.'}</div></div>
+ <div class="sec"><h2>Six-month trend</h2></div>
+ <div class="c"><div style="display:flex;gap:10px;align-items:flex-end">${trendUI}</div><div class="lg" style="justify-content:center;margin-top:12px"><span><i style="background:var(--sage)"></i>Income</span><span><i style="background:var(--exp)"></i>Expenses</span></div></div>
+ <div class="sec"><h2>Spending by category</h2></div>
+ <div class="c" style="padding:4px 16px">${cats.length?cats.map(x=>`<div style="padding:12px 0;border-bottom:1px solid var(--bd)"><div class="sp"><b style="font-weight:500">${esc(x.cat)}</b><b class="ce">${hb(x.amt)}</b></div><div class="bar"><i style="width:${x.amt/max*100}%;background:var(--exp)"></i></div></div>`).join(''):'<div class="em">No expenses recorded this month.</div>'}</div>`;
+}
+function exportMonthlyCSV(y,m){
+ const a=srt(T.filter(x=>inM(x,y,m))),inc=sum(a,'i'),ex=sum(a,'e'),net=inc-ex;
+ const cats=[...new Set(a.filter(x=>x.type==='e').map(x=>x.cat))].map(cat=>({cat,amt:a.filter(x=>x.type==='e'&&x.cat===cat).reduce((n,x)=>n+x.amt,0)})).sort((x,y)=>y.amt-x.amt);
+ const rate=inc>0?Math.round(net/inc*100):0,month=String(m+1).padStart(2,'0');
+ const rows=[
+  ['nanti. — Monthly Financial Report'],
+  ['Month',`${y}-${month}`],
+  [],
+  ['SUMMARY'],
+  ['Income (IDR)',inc],['Expenses (IDR)',ex],['Net cash flow (IDR)',net],['Savings rate (%)',rate],['Transaction count',a.length],
+  [],
+  ['SPENDING BY CATEGORY'],['Category','Amount (IDR)'],
+  ...cats.map(x=>[x.cat,x.amt]),
+  [],
+  ['TRANSACTIONS'],['ID','Type','Amount (IDR)','Category','Date','Description'],
+  ...a.map(x=>[x.id,x.type==='i'?'Income':'Expense',x.amt,x.cat,x.date,x.desc])
+ ];
+ const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+ downloadFile(`nanti-monthly-report-${y}-${month}.csv`,csv,'text/csv;charset=utf-8');
+ toast('Monthly report exported');
+}
+function pick(d){sel=d;cal()}
+function mv(n){cm.m+=n;if(cm.m<0){cm.m=11;cm.y--}if(cm.m>11){cm.m=0;cm.y++}sel=`${cm.y}-${String(cm.m+1).padStart(2,'0')}-01`;cal()}
+function goalMilestones(saved,target){
+ const pct=target>0?Math.min(100,Math.floor(saved/target*100)):0;
+ const marks=[25,50,75,100];
+ return `<div class="milestones" aria-label="Goal milestones">${marks.map(n=>`<span class="milestone ${pct>=n?'reached':n===marks.find(v=>v>pct)?'next':''}">${pct>=n?'✓ ':''}${n}%</span>`).join('')}</div>`;
+}
+function goalContributionPlan(x){
+ const remaining=Math.max(0,Number(x.target)-Number(x.saved));
+ const today=new Date(TODAY+'T00:00:00');
+ const deadline=new Date(x.date+'T00:00:00');
+ const days=Math.max(0,Math.ceil((Date.UTC(deadline.getFullYear(),deadline.getMonth(),deadline.getDate())-Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))/86400000));
+ if(remaining<=0)return `<div class="c" style="margin-top:16px"><b>Contribution plan</b><p class="ci" style="margin-top:6px">Target reached. No additional contribution is needed.</p></div>`;
+ if(deadline<TODAY)return `<div class="c" style="margin-top:16px"><b>Contribution plan</b><p class="ce" style="margin-top:6px">This goal is past its target date. Set a new target date to calculate a contribution plan.</p></div>`;
+ const daily=Math.ceil(remaining/Math.max(1,days));
+ const weekly=Math.ceil(daily*7);
+ const monthly=Math.ceil(daily*30.4375);
+ return `<div class="c" style="margin-top:16px"><div class="sp"><b>Contribution plan</b><span class="ci">${days===0?'Due today':days+' days left'}</span></div><p class="mu" style="margin-top:5px">To reach ${hb(x.target)} by ${fd(x.date)}, allocate approximately:</p><div class="g g2" style="margin-top:12px"><div><div class="mu">Per week</div><b style="font-size:18px;color:var(--dg)">${hb(weekly)}</b></div><div><div class="mu">Per month</div><b style="font-size:18px;color:var(--dg)">${hb(monthly)}</b></div></div><div class="mu" style="margin-top:9px">Based on ${hb(remaining)} remaining over ${days} days. These are estimates; actual contributions can vary.</div></div>`;
+}
+function goals(){
+ $('#app').innerHTML=`<div class="top"><h1>Goals</h1><div style="display:flex;gap:7px"><button class="b s" style="height:42px;padding:0 11px" onclick="savingsCalculator()">Calculator</button><button class="b s" style="height:42px;padding:0 11px" onclick="challengePage()">Challenges</button><button class="b p" style="height:42px;padding:0 12px" onclick="gform()">${I(IC.plus,18)}New</button></div></div>
+ <div class="srch" style="margin-bottom:9px">${I(IC.search,18)}<input id="goalSearch" class="in" placeholder="Search savings goals" oninput="filterGoals()"></div>
+ <div class="fl2"><select id="goalStatus" class="in" onchange="filterGoals()"><option value="all">All goals</option><option value="active">In progress</option><option value="completed">Completed</option><option value="overdue">Past deadline</option></select><select id="goalSort" class="in" onchange="filterGoals()"><option value="date">Nearest deadline</option><option value="progress">Highest progress</option><option value="name">Name A–Z</option></select></div>
+ <div id="goalList" class="g"></div>`;
+ filterGoals();
+}
+function filterGoals(){
+ const q=($('#goalSearch')?.value||'').trim().toLowerCase(),status=$('#goalStatus')?.value||'all',sort=$('#goalSort')?.value||'date';
+ let items=G.map((x,i)=>({x,i,p:x.target>0?Math.min(100,Math.round(x.saved/x.target*100)):0,done:x.saved>=x.target,late:x.saved<x.target&&x.date<TODAY}));
+ items=items.filter(o=>(!q||(o.x.name+' '+(o.x.desc||'')).toLowerCase().includes(q))&&(status==='all'||(status==='completed'&&o.done)||(status==='active'&&!o.done&&!o.late)||(status==='overdue'&&o.late)));
+ items.sort((a,b)=>sort==='progress'?b.p-a.p:sort==='name'?a.x.name.localeCompare(b.x.name):(a.x.date||'').localeCompare(b.x.date||''));
+ $('#goalList').innerHTML=items.length?items.map(({x,i,p,done,late})=>`<button class="c gl" onclick="gsheet(${i})"><div class="sp"><b class="sf" style="font-size:17px">${esc(x.name)}</b><b style="color:var(--dg)">${p}%</b></div><div class="mu" style="margin-top:2px">${esc(x.desc||'')}</div><div class="bar"><i style="width:${p}%"></i></div>${goalMilestones(x.saved,x.target)}<div class="sp"><span><b>${hb(x.saved)}</b> <span class="mu">of ${hb(x.target)}</span></span><span class="mu">${done?'Completed':late?'Overdue':'In progress'}</span></div><div class="mu" style="margin-top:4px">Target date · ${fd(x.date)}</div></button>`).join(''):'<div class="c em">No goals match these filters.</div>';
+}
+function savingsCalculator(){
+ if(!G.length){sh(`<div class="hd"><h2>Savings calculator</h2><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div><p class="mu">Create a savings goal first to estimate when you could reach it.</p><button class="b p" style="width:100%;margin-top:16px" onclick="cl();gform()">Create a goal</button>`);return}
+ sh(`<div class="hd"><h2>Savings calculator</h2><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div><p class="mu">Try a regular contribution and estimate when your selected goal could be completed. This calculation does not change your saved data.</p>
+ <label>Choose a goal</label><select id="scGoal" class="in">${G.map((x,i)=>`<option value="${i}">${esc(x.name)} · ${Math.min(100,Math.round(x.saved/x.target*100))}%</option>`).join('')}</select>
+ <label>Contribution amount</label><div class="amt"><span>Rp</span><input id="scAmount" class="in" inputmode="numeric" placeholder="e.g. 100000"></div>
+ <label>Contribution frequency</label><select id="scFrequency" class="in"><option value="daily">Every day</option><option value="weekly" selected>Every week</option><option value="monthly">Every month</option></select>
+ <button class="b p" style="width:100%;margin-top:18px" onclick="calculateSavings()">Calculate estimate</button><div id="scResult"></div>`);
+}
+function calculateSavings(){
+ const i=Number($('#scGoal').value),x=G[i],amount=Number(String($('#scAmount').value).replace(/[^0-9]/g,'')),frequency=$('#scFrequency').value,out=$('#scResult');
+ if(!x||!Number.isFinite(amount)||amount<=0){out.innerHTML='<p class="ce" style="margin-top:12px">Enter a contribution amount greater than zero.</p>';return}
+ const remaining=Math.max(0,Number(x.target)-Number(x.saved));
+ if(remaining===0){out.innerHTML='<div class="c" style="margin-top:14px"><b class="ci">Goal already completed</b><p class="mu" style="margin-top:5px">No additional contribution is needed.</p></div>';return}
+ const periodDays={daily:1,weekly:7,monthly:30.4375}[frequency],periods=Math.ceil(remaining/amount),days=Math.ceil(periods*periodDays),date=new Date(TODAY+'T12:00:00');date.setDate(date.getDate()+days);
+ const completion=localDateString(date),label=frequency==='daily'?'day':frequency==='weekly'?'week':'month';
+ const fmt=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+ out.innerHTML=`<div class="c" style="margin-top:14px"><div class="mu">Estimated time to reach ${esc(x.name)}</div><h2 style="color:var(--dg);margin-top:4px">${periods} ${label}${periods===1?'':'s'}</h2><div class="sp" style="margin-top:12px"><span class="mu">Estimated completion</span><b>${fd(completion)}</b></div><div class="sp" style="margin-top:7px"><span class="mu">Amount remaining</span><b>${hb(remaining)}</b></div><div class="sp" style="margin-top:7px"><span class="mu">Contribution per ${label}</span><b>${fmt(amount)}</b></div><p class="mu" style="margin-top:10px">Estimate assumes each contribution is made on schedule and does not include interest or unexpected changes.</p></div>`;
+}
+function challengeStreakStats(){
+ const dates=[...new Set(C.flatMap(x=>(Array.isArray(x.history)?x.history:[]).map(h=>h&&typeof h.date==='string'?h.date:'')).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=TODAY))].sort();
+ const has=d=>dates.includes(d),shift=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return localDateString(x)};
+ let current=0,anchor=has(TODAY)?TODAY:has(shift(TODAY,-1))?shift(TODAY,-1):null;
+ if(anchor){let d=anchor;while(has(d)){current++;d=shift(d,-1)}}
+ let longest=0,run=0,prev=null;
+ for(const d of dates){run=prev&&shift(prev,1)===d?run+1:1;longest=Math.max(longest,run);prev=d}
+ const week=Array.from({length:7},(_,i)=>{const date=shift(TODAY,i-6);return{date,active:has(date),label:new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'})}});
+ return{current,longest,week,activeDays:dates.length};
+}
+function challengeCalendar(offset=0,selectedDate=null){
+ const base=new Date(NOW.getFullYear(),NOW.getMonth()+offset,1,12),year=base.getFullYear(),month=base.getMonth();
+ const monthStart=localDateString(new Date(year,month,1,12)),monthEnd=localDateString(new Date(year,month+1,0,12));
+ const entries=[];
+ C.forEach(ch=>{(Array.isArray(ch.history)?ch.history:[]).forEach(h=>{if(h&&/^\d{4}-\d{2}-\d{2}$/.test(String(h.date||''))&&h.date>=monthStart&&h.date<=monthEnd){entries.push({date:h.date,name:ch.name,amount:Number(h.amount)||0})}})});
+ const byDate={};entries.forEach(e=>{(byDate[e.date]||(byDate[e.date]=[])).push(e)});
+ const daysInMonth=new Date(year,month+1,0).getDate(),firstDay=new Date(year,month,1,12).getDay(),cells=[];
+ for(let i=0;i<firstDay;i++)cells.push('<div></div>');
+ for(let day=1;day<=daysInMonth;day++){
+  const date=localDateString(new Date(year,month,day,12)),active=!!byDate[date],isToday=date===TODAY,chosen=date===selectedDate;
+  cells.push(`<button class="dy ${isToday?'td':''} ${chosen?'sel':''}" style="height:48px;${active&&!chosen?'background:#E4EDE3;color:var(--dg)':''}" onclick="challengeCalendar(${offset},'${date}')"><span>${day}</span><span class="dots">${active?'<u class="gd"></u>':''}</span></button>`);
+ }
+ const chosen=selectedDate||(offset===0?TODAY:monthStart),dayEntries=byDate[chosen]||[];
+ const dayTotal=dayEntries.reduce((sum,e)=>sum+e.amount,0);
+ const detail=dayEntries.length?dayEntries.map(e=>`<div class="r" style="cursor:default;min-height:48px"><span class="t"><b>${esc(e.name)}</b><span class="mu">Challenge contribution</span></span><b class="ci">${hb(e.amount)}</b></div>`).join(''):'<div class="em">No challenge contributions on this date.</div>';
+ sh(`<div class="hd"><div><div class="mu">Savings challenges</div><h2>Contribution calendar</h2></div><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div>
+ <div class="c"><div class="sp"><button class="xb" onclick="challengeCalendar(${offset-1})">${I(IC.l,18)}</button><b>${MN[month]} ${year}</b><button class="xb" onclick="challengeCalendar(${offset+1})">${I(IC.r,18)}</button></div>
+ <div class="cal" style="margin-top:10px"><i class="wd">Sun</i><i class="wd">Mon</i><i class="wd">Tue</i><i class="wd">Wed</i><i class="wd">Thu</i><i class="wd">Fri</i><i class="wd">Sat</i>${cells.join('')}</div>
+ <div class="lg" style="margin-top:10px"><span><i class="gd"></i>Contribution recorded</span><span>Today outlined</span></div></div>
+ <div class="sec"><h2>${fd(chosen)}</h2><span class="mu">${dayEntries.length} record${dayEntries.length===1?'':'s'}</span></div><div class="c" style="padding:4px 16px">${detail}${dayEntries.length?`<div class="sp" style="padding:12px 0 8px;border-top:1px solid var(--bd)"><span class="mu">Total for this day</span><b>${hb(dayTotal)}</b></div>`:''}</div>
+ <button class="b s" style="width:100%;margin-top:12px" onclick="cl();challengePage()">Back to challenges</button>`);
+}
+
+
+function challengeStatistics(offset=0){
+ const base=new Date(NOW.getFullYear(),NOW.getMonth()+offset,1,12),year=base.getFullYear(),month=base.getMonth();
+ const start=localDateString(new Date(year,month,1,12)),end=localDateString(new Date(year,month+1,0,12));
+ const entries=[];
+ C.forEach(ch=>(Array.isArray(ch.history)?ch.history:[]).forEach(h=>{
+  if(h&&/^\d{4}-\d{2}-\d{2}$/.test(String(h.date||''))&&h.date>=start&&h.date<=end)
+   entries.push({name:ch.name,amount:Math.max(0,Number(h.amount)||0),date:h.date});
+ }));
+ const total=entries.reduce((sum,e)=>sum+e.amount,0),activeDays=new Set(entries.map(e=>e.date)).size;
+ const byChallenge=C.map(ch=>{const list=entries.filter(e=>e.name===ch.name),sum=list.reduce((a,e)=>a+e.amount,0);return{name:ch.name,total:sum,count:list.length}}).filter(x=>x.count).sort((a,b)=>b.total-a.total);
+ const rows=byChallenge.length?byChallenge.map(x=>`<div style="padding:11px 0;border-bottom:1px solid var(--bd)"><div class="sp"><b>${esc(x.name)}</b><b>${hb(x.total)}</b></div><div class="bar"><i style="width:${total?x.total/total*100:0}%"></i></div><div class="mu">${x.count} contribution record${x.count===1?'':'s'} · ${total?Math.round(x.total/total*100):0}% of monthly total</div></div>`).join(''):'<div class="em">No contributions recorded in this month.</div>';
+ const recent=Array.from({length:6},(_,i)=>{const d=new Date(year,month-5+i,1,12),key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');const sum=C.reduce((a,ch)=>a+(Array.isArray(ch.history)?ch.history:[]).reduce((b,h)=>b+(h&&String(h.date||'').slice(0,7)===key?Math.max(0,Number(h.amount)||0):0),0),0);return{label:MN[d.getMonth()].slice(0,3),sum}});
+ const max=Math.max(1,...recent.map(x=>x.sum));
+ const chart=recent.map(x=>`<div style="flex:1;min-width:0;text-align:center"><div style="height:76px;display:flex;align-items:flex-end;justify-content:center"><div title="${hb(x.sum)}" style="width:65%;height:${Math.max(3,x.sum/max*100)}%;background:var(--sage);border-radius:6px 6px 2px 2px"></div></div><small class="mu">${x.label}</small></div>`).join('');
+ sh(`<div class="hd"><div><div class="mu">Savings challenges</div><h2>Contribution statistics</h2></div><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div>
+ <div class="c"><div class="sp"><button class="xb" onclick="challengeStatistics(${offset-1})">${I(IC.l,18)}</button><b>${MN[month]} ${year}</b><button class="xb" onclick="challengeStatistics(${offset+1})">${I(IC.r,18)}</button></div><div class="g g2" style="margin-top:14px"><div><div class="mu">Total saved</div><b class="sf" style="font-size:22px;color:var(--dg)">${hb(total)}</b></div><div><div class="mu">Contribution records</div><b class="sf" style="font-size:22px;color:var(--dg)">${entries.length}</b></div><div><div class="mu">Active saving days</div><b class="sf" style="font-size:22px;color:var(--dg)">${activeDays}</b></div><div><div class="mu">Challenges contributed</div><b class="sf" style="font-size:22px;color:var(--dg)">${byChallenge.length}</b></div></div></div>
+ <div class="sec"><h2>Last 6 months</h2></div><div class="c"><div style="display:flex;gap:9px;align-items:flex-end">${chart}</div><div class="mu" style="margin-top:9px">Monthly challenge contributions</div></div>
+ <div class="sec"><h2>By challenge</h2></div><div class="c" style="padding:4px 16px">${rows}</div>
+ <button class="b s" style="width:100%;margin-top:12px" onclick="cl();challengePage()">Back to challenges</button>`);
+}
+
+function exportChallengeCSV(){
+ const rows=[['Challenge name','Contribution date','Contribution amount (IDR)','Routine','Total target (IDR)','Current saved (IDR)','Note']];
+ C.forEach(ch=>{
+  const history=Array.isArray(ch.history)?ch.history:[];
+  if(!history.length){rows.push([ch.name,'',0,ch.frequency||'',ch.target||0,ch.saved||0,ch.note||'']);return;}
+  history.forEach(h=>rows.push([ch.name,h.date||'',Math.max(0,Number(h.amount)||0),ch.frequency||'',ch.target||0,ch.saved||0,ch.note||'']));
+ });
+ const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+ downloadFile('nanti-challenge-report-'+TODAY+'.csv',csv,'text/csv;charset=utf-8');
+ toast('Challenge report exported');
+}
+
+function challengeReminderInfo(x){
+ const history=Array.isArray(x.history)?x.history:[];
+ const dates=history.map(h=>h.date).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))).sort();
+ const anchor=dates.length?dates[dates.length-1]:(x.createdAt||TODAY);
+ const parts=anchor.split('-').map(Number),base=new Date(parts[0],parts[1]-1,parts[2]);
+ let due;
+ if(x.frequency==='monthly'){
+  const targetMonth=new Date(base.getFullYear(),base.getMonth()+1,1);
+  const lastDay=new Date(targetMonth.getFullYear(),targetMonth.getMonth()+1,0).getDate();
+  due=new Date(targetMonth.getFullYear(),targetMonth.getMonth(),Math.min(base.getDate(),lastDay));
+ }else{due=new Date(base);due.setDate(due.getDate()+7)}
+ const dueDate=[due.getFullYear(),String(due.getMonth()+1).padStart(2,'0'),String(due.getDate()).padStart(2,'0')].join('-');
+ return {due:TODAY>=dueDate,date:dueDate,anchor};
+}
+function challengeReminders(){
+ const pending=C.map((x,i)=>({x,i,info:challengeReminderInfo(x)})).filter(o=>Number(o.x.saved)<Number(o.x.target)&&o.info.due);
+ const upcoming=C.map((x,i)=>({x,i,info:challengeReminderInfo(x)})).filter(o=>Number(o.x.saved)<Number(o.x.target)&&!o.info.due).sort((a,b)=>a.info.date.localeCompare(b.info.date)).slice(0,3);
+ const item=o=>`<div class="r" style="cursor:default"><span class="t"><b>${esc(o.x.name)}</b><span class="mu">${o.x.frequency==='weekly'?'Weekly':'Monthly'} · ${o.info.due?'Contribution is due':'Next reminder: '+fd(o.info.date)}</span></span><button class="b ${o.info.due?'p':'s'}" style="height:38px;padding:0 11px" onclick="challengeAdd(${o.i})">Add savings</button></div>`;
+ return `<div class="c" style="margin-top:12px"><div class="sp"><b>Contribution reminders</b><span class="mu">In-app</span></div>${pending.length?`<div class="milestones"><span class="milestone next">${pending.length} due</span></div>${pending.map(item).join('')}`:'<p class="mu" style="margin-top:9px">No contributions are due right now.</p>'}${upcoming.length?`<div class="sec" style="margin:12px 0 4px"><b>Coming up</b></div>${upcoming.map(item).join('')}`:''}<p class="mu" style="margin-top:9px">Reminders are calculated from the last contribution date (or the challenge creation date). They appear here when you open Challenges; no device notifications are sent.</p></div>`;
+}
+function challengeComparison(){
+ const rows=C.map((x,i)=>{const target=Math.max(0,Number(x.target)||0),saved=Math.max(0,Number(x.saved)||0),pct=target?Math.min(100,Math.round(saved/target*100)):0;return{x,i,target,saved,pct,remaining:Math.max(0,target-saved)}}).sort((a,b)=>b.pct-a.pct||b.saved-a.saved);
+ const totalTarget=rows.reduce((n,r)=>n+r.target,0),totalSaved=rows.reduce((n,r)=>n+r.saved,0),overall=totalTarget?Math.min(100,Math.round(totalSaved/totalTarget*100)):0;
+ const cards=rows.map(r=>`<div class="c"><div class="sp"><b class="sf" style="font-size:16px">${esc(r.x.name)}</b><b style="color:var(--dg)">${r.pct}%</b></div><div class="milestones"><span class="milestone">${esc(r.x.category||'Other')}</span><span class="milestone">${r.saved>=r.target?'Completed':r.x.frequency==='weekly'?'Weekly':'Monthly'}</span></div><div class="bar"><i style="width:${r.pct}%"></i></div><div class="sp"><span class="mu">Saved: ${hb(r.saved)}</span><span class="mu">Target: ${hb(r.target)}</span></div><div class="sp" style="margin-top:5px"><span class="mu">Remaining</span><b>${hb(r.remaining)}</b></div></div>`).join('');
+ $('#app').innerHTML=`<div class="top"><div><button class="b s" style="height:38px;padding:0 12px;margin-bottom:9px" onclick="challengePage()">← Challenges</button><h1>Challenge Comparison</h1></div></div><div class="c"><div class="mu">Combined progress</div><div class="sp" style="margin-top:4px"><b class="sf" style="font-size:28px;color:var(--dg)">${overall}%</b><b>${hb(totalSaved)} / ${hb(totalTarget)}</b></div><div class="bar"><i style="width:${overall}%"></i></div><div class="g g2" style="margin-top:12px"><div><div class="mu">Total challenges</div><b class="sf" style="font-size:21px">${rows.length}</b></div><div><div class="mu">Completed</div><b class="sf" style="font-size:21px">${rows.filter(r=>r.saved>=r.target).length}</b></div></div></div><div class="sec"><h2>Progress by challenge</h2><span class="mu">Highest progress first</span></div><div class="g">${cards||'<div class="c em">No challenges available to compare yet.</div>'}</div><p class="mu" style="margin-top:14px">Comparison is based on each challenge's recorded saved amount and target. It does not change your balance or contribution history.</p>`;
+}
+function challengeMilestoneRewards(x){
+ const target=Math.max(0,Number(x.target)||0),saved=Math.max(0,Number(x.saved)||0),pct=target?Math.min(100,Math.floor(saved/target*100)):0;
+ const milestones=[{at:25,name:'First Step',detail:'25% reached'},{at:50,name:'Halfway Hero',detail:'50% reached'},{at:75,name:'Almost There',detail:'75% reached'},{at:100,name:'Goal Achieved',detail:'100% reached'}];
+ const earned=milestones.filter(m=>pct>=m.at),next=milestones.find(m=>pct<m.at);
+ return `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--iv)"><div class="sp"><b style="font-size:13px">Milestone rewards</b><span class="mu">${earned.length}/4 unlocked</span></div><div class="milestones" style="margin-top:7px">${milestones.map(m=>`<span class="milestone ${pct>=m.at?'next':''}" style="${pct>=m.at?'background:#E4EDE3;color:var(--dg);border-color:#D5E2D3':''}">${pct>=m.at?'✓ ':'○ '}${m.at}% · ${m.name}</span>`).join('')}</div><p class="mu" style="margin:7px 0 0">${next?`${next.at-pct}% more progress to unlock ${next.name}.`:'All milestone rewards unlocked. Challenge completed!'}</p></div>`;
+}
+function challengePage(){
+ const active=C.filter(x=>!x.archived),archived=C.filter(x=>x.archived),done=active.filter(x=>Number(x.saved)>=Number(x.target)).length,streak=challengeStreakStats();
+ const pool=challengeArchiveView==='archived'?C.map((x,i)=>({x,i})).filter(o=>o.x.archived):C.map((x,i)=>({x,i})).filter(o=>!o.x.archived);
+ const visibleChallenges=pool.filter(o=>challengeCategoryFilter==='All'||(o.x.category||'Other')===challengeCategoryFilter);
+ $('#app').innerHTML=`<div class="top"><div><button class="b s" style="height:38px;padding:0 12px;margin-bottom:9px" onclick="goals()">← Goals</button><h1>Savings Challenges</h1></div><div style="display:flex;gap:6px"><button class="b s" style="height:42px;padding:0 10px" onclick="challengeComparison()">Compare</button><button class="b s" style="height:42px;padding:0 10px" onclick="challengeTemplates()">Templates</button><button class="b p" style="height:42px;padding:0 13px" onclick="challengeForm()">${I(IC.plus,18)}New</button></div></div>
+ <div class="c"><div class="sp"><span class="mu">Active challenges</span><b>${done}/${active.length} completed</b></div><div class="bar"><i style="width:${active.length?done/active.length*100:0}%"></i></div><p class="mu">${active.length} active · ${archived.length} archived. Archived challenges remain available with their contribution history.</p></div>
+ <div class="c" style="margin-top:12px"><div class="sp"><div><div class="mu">Current streak</div><b class="sf" style="font-size:28px;color:var(--dg)">${streak.current} ${streak.current===1?'day':'days'}</b></div><div style="text-align:right"><div class="mu">Longest streak</div><b class="sf" style="font-size:28px;color:var(--dg)">${streak.longest} ${streak.longest===1?'day':'days'}</b></div></div><div class="sec" style="margin:14px 0 8px"><b>Last 7 days</b><span class="mu">${streak.activeDays} active days total</span></div><div class="g" style="grid-template-columns:repeat(7,1fr);gap:5px">${streak.week.map(d=>`<div style="text-align:center"><div style="height:30px;border-radius:10px;display:grid;place-items:center;background:${d.active?'#E4EDE3':'#F0EEE6'};color:${d.active?'var(--dg)':'var(--mut)'};font-weight:700">${d.active?'✓':'·'}</div><small class="mu">${d.label}</small></div>`).join('')}</div><p class="mu" style="margin-top:10px">A day counts when at least one challenge contribution is recorded. Your current streak remains active through yesterday if you have not saved today.</p><div class="g g2" style="margin-top:12px"><button class="b s" onclick="challengeCalendar()">Contribution calendar</button><button class="b s" onclick="challengeStatistics()">View statistics</button></div><button class="b s" style="width:100%;margin-top:8px" onclick="exportChallengeCSV()">Export challenge report (CSV)</button></div>
+ ${challengeArchiveView==='active'?challengeReminders():''}<div class="sec"><h2>${challengeArchiveView==='archived'?'Archived challenges':'My challenges'}</h2><span class="mu">${visibleChallenges.length} shown</span></div><div class="g g2" style="margin-bottom:10px"><button class="b ${challengeArchiveView==='active'?'p':'s'}" onclick="setChallengeArchiveView('active')">Active (${active.length})</button><button class="b ${challengeArchiveView==='archived'?'p':'s'}" onclick="setChallengeArchiveView('archived')">Archive (${archived.length})</button></div><select class="in" style="margin-bottom:10px" onchange="setChallengeCategoryFilter(this.value)">${['All',...CHALLENGE_CATEGORIES].map(cat=>`<option value="${cat}" ${challengeCategoryFilter===cat?'selected':''}>${cat==='All'?'All categories':cat}</option>`).join('')}</select><div class="g">${visibleChallenges.length?visibleChallenges.map(({x,i})=>{const pct=Math.min(100,Math.floor(x.saved/x.target*100)),complete=x.saved>=x.target;return `<div class="c"><div class="sp"><b class="sf" style="font-size:17px">${esc(x.name)}</b><span class="mu">${x.archived?'Archived':complete?'Completed':x.frequency==='weekly'?'Weekly':'Monthly'}</span></div><div class="milestones"><span class="milestone">${esc(x.category||'Other')}</span></div><div class="mu" style="margin-top:4px">${esc(x.note||'')}</div><div class="bar"><i style="width:${pct}%"></i></div>${challengeMilestoneRewards(x)}<div class="sp"><b>${hb(x.saved)} <span class="mu">of ${hb(x.target)}</span></b><b style="color:var(--dg)">${pct}%</b></div><div class="mu" style="margin-top:5px">${x.frequency==='weekly'?'Weekly target':'Monthly target'} · ${hb(x.periodAmount)}</div><div class="g g2" style="margin-top:12px">${x.archived?`<button class="b s" onclick="restoreChallenge(${i})">Restore</button>`:`<button class="b s" onclick="challengeForm(${i})">Edit</button><button class="b p" onclick="challengeAdd(${i})" ${complete?'disabled':''}>Add savings</button>`}</div><div class="g g2" style="margin-top:8px"><button class="b s" onclick="challengeHistory(${i})">History · ${(Array.isArray(x.history)?x.history.length:0)}</button><button class="b s" onclick="challengeJournal(${i})">Journal · ${(Array.isArray(x.journal)?x.journal.length:0)}</button></div>${x.archived?'':`<button class="b s" style="width:100%;margin-top:8px" onclick="archiveChallenge(${i})">Archive challenge</button>`}<button class="b e" style="width:100%;margin-top:8px" onclick="deleteChallenge(${i})">Delete challenge</button></div>`}).join(''):`<div class="c em">${challengeArchiveView==='archived'?'No archived challenges yet. Archive a challenge to keep it here without deleting its history.':'No active challenges. Create a new challenge or restore one from the archive.'}</div>`}</div>`;
+}
+const CHALLENGE_TEMPLATES=[
+ {name:'Emergency Fund',category:'Emergency',target:5000000,frequency:'weekly',periodAmount:100000,note:'Build a reserve for unexpected expenses.'},
+ {name:'New Device',category:'Technology',target:8000000,frequency:'weekly',periodAmount:200000,note:'Save gradually for a phone, laptop, or other device.'},
+ {name:'School Needs',category:'Education',target:3000000,frequency:'monthly',periodAmount:250000,note:'Prepare funds for school supplies and activities.'},
+ {name:'Travel Fund',category:'Travel',target:5000000,frequency:'monthly',periodAmount:500000,note:'Set aside money for a future trip.'},
+ {name:'Personal Milestone',category:'Personal',target:2000000,frequency:'weekly',periodAmount:50000,note:'A flexible challenge for a personal goal.'}
+];
+function setChallengeCategoryFilter(category){challengeCategoryFilter=CHALLENGE_CATEGORIES.includes(category)||category==='All'?category:'All';challengePage()}
+function setChallengeArchiveView(view){challengeArchiveView=view==='archived'?'archived':'active';challengeCategoryFilter='All';challengePage()}
+function archiveChallenge(i){if(!C[i]||C[i].archived)return;if(!confirm(`Archive the challenge \"${C[i].name}\"? Its progress and history will be kept.`))return;C[i].archived=true;C[i].archivedAt=TODAY;saveData();challengePage();toast('Challenge archived')}
+function restoreChallenge(i){if(!C[i]||!C[i].archived)return;C[i].archived=false;delete C[i].archivedAt;saveData();challengePage();toast('Challenge restored')}
+function challengeTemplates(){
+ const cards=CHALLENGE_TEMPLATES.map((t,i)=>`<button class="r" onclick="challengeForm(null,${i})"><span class="ri i">${I(IC.goal,20)}</span><span class="t"><b>${esc(t.name)}</b><span class="mu">Target ${hb(t.target)} · ${t.frequency==='weekly'?'Weekly':'Monthly'} ${hb(t.periodAmount)}</span></span><span class="ci">Use</span></button>`).join('');
+ sh(`<div class="hd"><div><div class="mu">Quick start</div><h2>Challenge templates</h2></div><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div><p class="mu">Choose a starting point. You can change the name, target, schedule, and amount before saving.</p><div class="c" style="margin-top:12px;padding:4px 16px">${cards}</div><button class="b s" style="width:100%;margin-top:12px" onclick="challengeForm()">Create from scratch</button>`);
+}
+function challengeForm(i,templateIndex){
+ const t=templateIndex==null?null:CHALLENGE_TEMPLATES[templateIndex];
+ const x=i==null?(t?{...t,saved:0}:{name:'',category:'Other',target:'',saved:0,frequency:'weekly',periodAmount:'',note:''}):C[i];
+ sh(`<div class="hd"><h2>${i==null?'New savings challenge':'Edit challenge'}</h2><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div><label>Challenge name</label><input id="cn" class="in" maxlength="40" value="${esc(x.name)}" placeholder="e.g. Save for a new book"><label>Category</label><select id="ccat" class="in">${CHALLENGE_CATEGORIES.map(cat=>`<option value="${esc(cat)}" ${(x.category||'Other')===cat?'selected':''}>${esc(cat)}</option>`).join('')}</select><label>Total challenge target</label><div class="amt"><span>Rp</span><input id="ct" class="in" inputmode="numeric" value="${x.target||''}" placeholder="0"></div><label>Routine</label><select id="cf" class="in"><option value="weekly" ${x.frequency==='weekly'?'selected':''}>Weekly</option><option value="monthly" ${x.frequency==='monthly'?'selected':''}>Monthly</option></select><label>Amount to save each period</label><div class="amt"><span>Rp</span><input id="cp" class="in" inputmode="numeric" value="${x.periodAmount||''}" placeholder="0"></div><label>Short note (optional)</label><input id="cNote" class="in" maxlength="80" value="${esc(x.note||'')}" placeholder="Your reason for this challenge"><button class="b p" style="width:100%;margin-top:18px" onclick="saveChallenge(${i==null?'null':i})">Save challenge</button>`);
+}
+function saveChallenge(i){
+ const name=$('#cn').value.trim(),category=$('#ccat').value,target=Number($('#ct').value.replace(/\D/g,'')),periodAmount=Number($('#cp').value.replace(/\D/g,'')),frequency=$('#cf').value;
+ if(!name)return toast('Enter a challenge name');if(!target||!periodAmount)return toast('Enter both target amounts');if(periodAmount>target)return toast('Periodic amount cannot exceed total target');
+ const old=i==null?{saved:0}:C[i];const item={...old,name,category,target,periodAmount,frequency,saved:old.saved||0,note:$('#cNote').value.trim(),history:old.history||[],createdAt:old.createdAt||TODAY};
+ if(i==null)C.push(item);else C[i]=item;saveData();cl();challengePage();toast('Challenge saved');
+}
+function challengeAdd(i){
+ const x=C[i];if(!x||x.saved>=x.target)return;
+ const raw=prompt(`How much did you save for ${x.name}?`);if(raw===null)return;const amount=Number(raw.replace(/\D/g,''));if(!amount)return toast('Enter an amount greater than zero');
+ const previous=x.saved,added=Math.min(amount,Math.max(0,x.target-previous)),target=Math.max(1,Number(x.target)||1),before=Math.min(100,Math.floor(previous/target*100));x.saved=previous+added;x.history=x.history||[];x.history.push({amount:added,date:TODAY});saveData();challengePage();const after=Math.min(100,Math.floor(x.saved/target*100)),unlocked=[25,50,75,100].filter(m=>before<m&&after>=m);toast(unlocked.length?`Milestone unlocked: ${unlocked.map(m=>m+'%').join(', ')}`:'Challenge contribution saved');
+}
+function deleteChallenge(i){if(!C[i]||!confirm(`Delete the challenge "${C[i].name}"?`))return;C.splice(i,1);saveData();challengePage();toast('Challenge deleted')}
+function challengeJournal(i){
+ const x=C[i];if(!x)return;
+ const entries=(Array.isArray(x.journal)?x.journal:[]).map((n,index)=>({...n,index})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||b.index-a.index);
+ const rows=entries.length?entries.map(n=>`<div class="r" style="cursor:default;align-items:flex-start"><span class="t"><b>${n.date?fd(n.date):'Date unavailable'}</b><span class="mu" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(n.text||'')}</span><span style="display:flex;gap:7px;margin-top:8px"><button class="b s" style="height:32px;padding:0 10px" onclick="editChallengeNote(${i},${n.index})">Edit</button><button class="b e" style="height:32px;padding:0 10px" onclick="deleteChallengeNote(${i},${n.index})">Delete</button></span></span></div>`).join(''):'<div class="em">No journal entries yet. Add a note to record your progress or motivation.</div>';
+ sh(`<div class="hd"><div><div class="mu">Savings challenge</div><h2>${esc(x.name)} Journal</h2></div><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div><p class="mu">Write short updates, milestones, or reasons you want to complete this challenge. Notes are saved only in this browser and included in your JSON backup.</p><button class="b p" style="width:100%;margin:12px 0" onclick="addChallengeNote(${i})">＋ Add journal entry</button><div class="sec"><h2>Entries</h2><span class="mu">${entries.length} total</span></div><div class="c" style="padding:4px 16px">${rows}</div><button class="b s" style="width:100%;margin-top:12px" onclick="cl();challengePage()">Back to challenges</button>`);
+}
+function addChallengeNote(i){
+ const x=C[i];if(!x)return;
+ const text=prompt('Write a journal entry (up to 500 characters):');if(text===null)return;
+ const value=text.trim();if(!value)return toast('Journal entry cannot be empty');if(value.length>500)return toast('Keep the entry within 500 characters');
+ x.journal=Array.isArray(x.journal)?x.journal:[];x.journal.push({text:value,date:TODAY});saveData();challengeJournal(i);toast('Journal entry saved');
+}
+function editChallengeNote(i,j){
+ const x=C[i],entry=x&&Array.isArray(x.journal)?x.journal[j]:null;if(!entry)return;
+ const text=prompt('Edit journal entry (up to 500 characters):',entry.text||'');if(text===null)return;
+ const value=text.trim();if(!value)return toast('Journal entry cannot be empty');if(value.length>500)return toast('Keep the entry within 500 characters');
+ entry.text=value;entry.updatedAt=TODAY;saveData();challengeJournal(i);toast('Journal entry updated');
+}
+function deleteChallengeNote(i,j){
+ const x=C[i];if(!x||!Array.isArray(x.journal)||!x.journal[j])return;
+ if(!confirm('Delete this journal entry?'))return;x.journal.splice(j,1);saveData();challengeJournal(i);toast('Journal entry deleted');
+}
+function challengeHistory(i){
+ const x=C[i];if(!x)return;
+ const history=(Array.isArray(x.history)?x.history:[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ const total=history.reduce((sum,h)=>sum+(Number(h.amount)||0),0);
+ const rows=history.length?history.map(h=>`<div class="r" style="cursor:default;min-height:50px"><span class="t"><b>${hb(Number(h.amount)||0)}</b><span class="mu">${h.date?fd(h.date):'Date unavailable'}</span></span><span class="ci">Saved</span></div>`).join(''):'<div class="em">No contributions recorded yet.</div>';
+ sh(`<div class="hd"><div><div class="mu">Savings challenge</div><h2>${esc(x.name)}</h2></div><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div><div class="c"><div class="sp"><span class="mu">Total contributions</span><b>${hb(total)}</b></div><div class="sp" style="margin-top:8px"><span class="mu">Number of records</span><b>${history.length}</b></div><div class="sp" style="margin-top:8px"><span class="mu">Current progress</span><b>${Math.min(100,Math.floor((Number(x.saved)||0)/(Number(x.target)||1)*100))}%</b></div></div><div class="sec"><h2>All contributions</h2></div><div class="c" style="padding:4px 16px">${rows}</div><button class="b s" style="width:100%;margin-top:12px" onclick="cl();challengePage()">Back to challenges</button>`);
+}
+function gsheet(i){const x=G[i],p=Math.min(100,Math.round(x.saved/x.target*100)),history=(x.history||[]).slice().reverse();
+ const historyUI=history.length?history.slice(0,5).map(h=>`<div class="r" style="min-height:42px;cursor:default"><span class="t"><b>${hb(h.amount)}</b><span class="mu">${fd(h.date)}</span></span><span class="ci">Allocated</span></div>`).join(''):'<div class="mu">No allocation history yet.</div>';
+ sh(`<div class="hd"><h2>${esc(x.name)}</h2><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div><div class="mu">${esc(x.desc)}</div><div class="bar"><i style="width:${p}%"></i></div>${goalMilestones(x.saved,x.target)}<div class="sp"><b>${hb(x.saved)}</b><span class="mu">${p}% of ${hb(x.target)}</span></div><div class="mu">${hb(Math.max(0,x.target-x.saved))} to go · by ${fd(x.date)}</div><div class="mu" style="margin-top:9px">Milestones unlock as your saved amount reaches each percentage. Completed milestones stay visible here.</div>${goalContributionPlan(x)}
+ <label>Allocate money to this goal</label><div class="amt"><span>Rp</span><input id="ga" class="in" inputmode="numeric" placeholder="0"></div><div class="mu" style="margin-top:5px">This moves money into the goal allocation. It does not create an income or expense transaction, so your total balance stays unchanged.</div>
+ <div class="g g2" style="margin-top:16px"><button class="b s" onclick="gform(${i})">Edit goal</button><button class="b p" onclick="gadd(${i})">Allocate funds</button></div>
+ <div class="sec"><h2>Allocation history</h2></div><div class="c" style="padding:4px 16px">${historyUI}</div><button class="b d" style="width:100%;margin-top:10px" onclick="askGoal(${i})">Delete goal</button>`)}
+function gadd(i){const a=parseInt($('#ga').value.replace(/\D/g,''))||0;if(!a){$('#ga').style.borderColor='var(--exp)';return}if(!G[i])return;G[i].saved+=a;G[i].history=G[i].history||[];G[i].history.push({amount:a,date:TODAY});saveData();cl();render();toast('Goal allocation saved')}
+function askGoal(i){
+ const x=G[i];
+ sh(`<h2>Delete savings goal?</h2><p class="mu" style="margin:8px 0 18px">“${esc(x.name)}” will be permanently removed from your goals. Your transaction history will not be changed.</p><div class="g g2"><button class="b s" onclick="gsheet(${i})">Cancel</button><button class="b d" onclick="delGoal(${i})">Delete</button></div>`,true)
+}
+function delGoal(i){if(!G[i])return;G.splice(i,1);saveData();cl();render();toast('Goal deleted')}
+function gform(i){const x=i==null?{name:'',target:'',saved:0,date:'2027-12-31',desc:''}:G[i];
+ sh(`<div class="hd"><h2>${i==null?'New savings goal':'Edit goal'}</h2><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div>
+ <label>Goal name</label><input id="gn" class="in" value="${esc(x.name)}" placeholder="e.g. Holiday trip">
+ <label>Target amount</label><div class="amt"><span>Rp</span><input id="gt" class="in" inputmode="numeric" value="${x.target}"></div>
+ ${i==null?`<label>Already saved</label><div class="amt"><span>Rp</span><input id="gs" class="in" inputmode="numeric" value="0"></div>`:''}
+ <label>Target date</label><input id="gd" type="date" class="in" min="${TODAY}" value="${x.date}">
+ <label>Short description</label><input id="gx" class="in" value="${esc(x.desc)}" placeholder="What is this for?">
+ <button class="b p" style="width:100%;margin-top:18px" onclick="gsave(${i==null?'null':i})">Save goal</button>`)}
+function gsave(i){const n=$('#gn').value.trim(),t=parseInt($('#gt').value.replace(/\D/g,''))||0;
+ if(!n)return toast('Enter a goal name');if(!t)return toast('Enter a target greater than zero');
+ const date=$('#gd').value;if(!date)return toast('Choose a target date');if(date<TODAY)return toast('Target date cannot be in the past');
+ const saved=i==null?(parseInt($('#gs').value.replace(/\D/g,''))||0):G[i].saved;if(saved<0)return toast('Saved amount is invalid');const o={name:n,target:t,date,desc:$('#gx').value.trim()};if(i==null)G.push({...o,saved});else Object.assign(G[i],o);saveData();cl();render();toast('Goal saved')}
+const tg=(k,t,s)=>`<div class="r" style="cursor:default"><span class="t"><b>${t}</b><span class="mu">${s}</span></span><button class="tg ${P[k]?'on':''}" onclick="P.${k}=!P.${k};saveData();prof()" aria-label="${t}"></button></div>`;
+const nr=(t,s,f)=>`<button class="r" onclick="${f}"><span class="t"><b>${t}</b><span class="mu">${s}</span></span><span class="mu">${I(IC.r,18)}</span></button>`;
+
+function downloadFile(name,content,type){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function csvCell(v){
+ let s=String(v??'');
+ // Prevent spreadsheet formula execution for text fields supplied by users.
+ if(/^[\s]*[=+@-]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+function exportCSV(){
+ const rows=[['ID','Type','Amount (IDR)','Category','Date','Description'],...srt(T).map(x=>[x.id,x.type==='i'?'Income':'Expense',x.amt,x.cat,x.date,x.desc])];
+ // Real UTF-8 BOM and CRLF line endings keep Indonesian text readable in spreadsheet apps.
+ const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+ downloadFile('nanti-transactions-'+TODAY+'.csv',csv,'text/csv;charset=utf-8');
+ toast('CSV exported');
+}
+function downloadBackup(){
+ const data={app:'nanti.',version:1,T,G,R,C,P,nid,openingBalance,customIncomeCats,customExpenseCats,exportedAt:new Date().toISOString()};
+ downloadFile('nanti-backup-'+TODAY+'.json',JSON.stringify(data,null,2),'application/json');
+ toast('Backup downloaded');
+}
+function chooseBackup(){
+ const input=$('#backupFile');if(input){input.value='';input.click()}
+}
+function restoreBackup(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(data.app!=='nanti.'||data.version!==1||!Array.isArray(data.T)||!Array.isArray(data.G)||!data.P||typeof data.P!=='object')throw new Error('Invalid backup');
+   if(!data.T.every(x=>x&&Number.isFinite(Number(x.id))&&['i','e'].includes(x.type)&&Number.isFinite(Number(x.amt))&&Number(x.amt)>0&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&!Number.isNaN(new Date(x.date+'T00:00:00').getTime())))throw new Error('Invalid transactions');
+   if(!data.G.every(x=>x&&typeof x.name==='string'&&Number.isFinite(Number(x.target))&&Number.isFinite(Number(x.saved))))throw new Error('Invalid goals');
+   if(data.R!==undefined&&(!Array.isArray(data.R)||!data.R.every(x=>x&&typeof x==='object')))throw new Error('Invalid recurring transactions');
+   if(data.C!==undefined&&(!Array.isArray(data.C)||!data.C.every(x=>x&&typeof x==='object'&&typeof x.name==='string')))throw new Error('Invalid challenges');
+   if(!confirm('Restore this backup? Current app data will be replaced.'))return;
+   T=data.T;G=data.G;R=Array.isArray(data.R)?data.R:[];C=Array.isArray(data.C)?data.C:[];customIncomeCats=Array.isArray(data.customIncomeCats)?data.customIncomeCats.filter(x=>typeof x==='string'):[];customExpenseCats=Array.isArray(data.customExpenseCats)?data.customExpenseCats.filter(x=>typeof x==='string'):[];P={...P,...data.P};nid=Number(data.nid)||Math.max(100,...T.map(x=>Number(x.id)||0))+1;
+   openingBalance=Number(data.openingBalance??22400000);
+   if(!saveData())return;
+   render();toast('Backup restored');
+  }catch(e){console.error('Backup restore failed:',e);toast('Backup tidak valid atau rusak')}
+ };
+ reader.onerror=()=>toast('File backup tidak dapat dibaca');
+ reader.readAsText(file);
+}
+function prof(){
+ $('#app').innerHTML=`<div class="top"><h1>Profile</h1></div>
+ <div class="sec"><h2>Insights</h2><a onclick="analyticsPage()">View report →</a></div><div class="c" style="padding:4px 16px"><div class="r" onclick="analyticsPage()"><span class="t"><b>Financial statistics</b><span class="mu">Monthly cash flow and spending categories</span></span><b>→</b></div></div>
+ <div class="c sp" style="justify-content:flex-start;gap:14px"><span class="av" style="width:56px;height:56px;font-size:22px">N</span><div><b class="sf" style="font-size:18px">Nadia Rahma</b><div class="mu">nadia.rahma@email.com</div><div class="mu">Saving since March 2026</div></div></div>
+ <div class="sec"><h2>General</h2></div><div class="c" style="padding:4px 16px"><div class="r" style="cursor:default"><span class="t"><b>Currency</b><span class="mu">Indonesian Rupiah</span></span><b style="color:var(--dg)">IDR</b></div></div>
+ <div class="sec"><h2>Data management</h2></div><div class="c" style="padding:4px 16px">${nr('Export transaction history',T.length+' transactions · CSV','exportCSV()')}${nr('Download backup','Save all app data as a JSON file','downloadBackup()')}${nr('Restore backup','Import a previous JSON backup','chooseBackup()')}<input id="backupFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(this)"></div>
+ <div class="sec"><h2>Categories</h2><a onclick="categoryPage()">Manage</a></div><div class="c" style="padding:4px 16px"><div class="r" onclick="categoryPage()"><span class="t"><b>Custom transaction categories</b><span class="mu">Add categories for income and expenses</span></span><b>→</b></div></div>
+ <div class="sec"><h2>Recurring transactions</h2><a onclick="recurringPage()">Manage</a></div><div class="c" style="padding:4px 16px">${recurringSummary()}</div>
+ <div class="sec"><h2>App preferences</h2></div><div class="c" style="padding:4px 16px">${tg('notif','Reminders','Nudge me to log daily spending')}${tg('weekly','Weekly summary','Every Sunday evening')}${tg('goalAlerts','Goal deadline alerts','Show upcoming and overdue goals on Home')}</div>
+ <div class="sec"><h2>Privacy</h2></div><div class="c" style="padding:4px 16px">${tg('hide','Hide balances','Mask amounts on Home and Goals')}${tg('lock','App lock','Require Face ID to open nanti.')}</div>
+ <p class="mu" style="text-align:center;margin-top:26px"><span class="sf" style="font-size:16px;color:var(--ink)">nanti<span style="color:var(--sage)">.</span></span><br>Today, for Tomorrow. · v1.40</p>`}
+
+
+function analyticsPage(){
+ const months=[...new Set(T.map(x=>x.date.slice(0,7)))].sort().reverse();
+ const current=TODAY.slice(0,7);if(!months.includes(current))months.unshift(current);
+ $('#app').innerHTML=`<div class="top"><button class="b s" onclick="prof()">← Profile</button><h1>Insights</h1></div><p class="mu" style="margin:-8px 0 14px">A monthly view of your income and spending.</p><label for="insMonth">Report month</label><select id="insMonth" class="in" onchange="renderAnalytics(this.value)">${months.map(m=>`<option value="${m}" ${m===current?'selected':''}>${new Date(m+'-01T00:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</option>`).join('')}</select><div id="insBody"></div>`;
+ renderAnalytics(current);
+}
+function renderAnalytics(key){
+ const [y,m]=key.split('-').map(Number),items=T.filter(x=>x.date.startsWith(key)),inc=sum(items,'i'),ex=sum(items,'e'),net=inc-ex,rate=inc>0?Math.round(net/inc*100):0;
+ const prevDate=new Date(y,m-2,1),prevKey=prevDate.getFullYear()+'-'+String(prevDate.getMonth()+1).padStart(2,'0'),prevItems=T.filter(x=>x.date.startsWith(prevKey)),prevInc=sum(prevItems,'i'),prevEx=sum(prevItems,'e'),chartMax=Math.max(inc,ex,prevInc,prevEx,1);
+ const change=(now,before)=>before===0?(now===0?'0%':'New'):((now-before)/before*100>0?'+':'')+Math.round((now-before)/before*100)+'%';
+ const comparison=`<div class="sec"><h2>Month-to-month comparison</h2></div><div class="c"><div class="mu">${prevDate.toLocaleDateString('en-US',{month:'long',year:'numeric'})} vs ${new Date(y,m-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</div><div class="sp" style="margin-top:14px"><b>Income</b><span class="ci">${hb(inc)} <small>(${change(inc,prevInc)})</small></span></div><div class="bar"><i style="width:${inc/chartMax*100}%;background:var(--inc)"></i></div><div class="mu">Previous: ${hb(prevInc)}</div><div class="sp" style="margin-top:16px"><b>Expenses</b><span class="ce">${hb(ex)} <small>(${change(ex,prevEx)})</small></span></div><div class="bar"><i style="width:${ex/chartMax*100}%;background:var(--exp)"></i></div><div class="mu">Previous: ${hb(prevEx)}</div><div class="mu" style="margin-top:12px">${prevItems.length} transactions in the previous month · ${items.length} this month</div></div>`;
+ const yearItems=T.filter(x=>Number(x.date.slice(0,4))===y);
+ const annual=Array.from({length:12},(_,i)=>{const k=String(i+1).padStart(2,'0'),monthItems=yearItems.filter(x=>x.date.slice(5,7)===k);return {label:new Date(y,i,1).toLocaleDateString('en-US',{month:'short'}),income:sum(monthItems,'i'),expense:sum(monthItems,'e'),count:monthItems.length}});
+ const annualIncome=annual.reduce((a,x)=>a+x.income,0),annualExpense=annual.reduce((a,x)=>a+x.expense,0),annualMax=Math.max(1,...annual.map(x=>x.income),...annual.map(x=>x.expense));
+ const annualSection=`<div class="sec"><h2>Yearly overview</h2></div><div class="c"><div class="g g2"><div><div class="mu">Yearly income</div><b class="ci">${hb(annualIncome)}</b></div><div><div class="mu">Yearly expenses</div><b class="ce">${hb(annualExpense)}</b></div></div><div class="mu" style="margin-top:16px">Monthly income and expenses · ${y}</div><div class="ch">${annual.map(x=>`<div><div class="bs"><i title="Income: ${hb(x.income)}" style="height:${Math.max(x.income?3:0,x.income/annualMax*88)}px;background:var(--inc)"></i><i title="Expenses: ${hb(x.expense)}" style="height:${Math.max(x.expense?3:0,x.expense/annualMax*88)}px;background:var(--exp)"></i></div><small>${x.label}</small></div>`).join('')}</div><div class="lg" style="margin-top:10px"><span><i style="background:var(--inc)"></i>Income</span><span><i style="background:var(--exp)"></i>Expenses</span></div><div class="mu" style="margin-top:12px">${yearItems.length} transactions recorded this year</div></div>`;
+ const cats=Object.entries(items.filter(x=>x.type==='e').reduce((a,x)=>(a[x.cat]=(a[x.cat]||0)+Number(x.amt||0),a),{})).sort((a,b)=>b[1]-a[1]);
+ const max=cats[0]?.[1]||1;
+ $('#insBody').innerHTML=`<div class="g g2" style="margin-top:12px"><div class="c"><div class="mu">Total income</div><b class="ci" style="font-size:17px">${hb(inc)}</b></div><div class="c"><div class="mu">Total expenses</div><b class="ce" style="font-size:17px">${hb(ex)}</b></div></div><div class="c" style="margin-top:12px"><div class="mu">Net cash flow</div><b class="sf" style="font-size:26px;color:${net>=0?'var(--inc)':'var(--exp)'}">${net<0?'−':''}${hb(net)}</b><div class="sp" style="margin-top:8px"><span class="mu">Savings rate</span><b>${inc>0?rate+'%':'—'}</b></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,rate))}%;background:${net>=0?'var(--sage)':'var(--exp)'}"></i></div><div class="mu">${items.length} recorded transactions</div></div><div class="sec"><h2>Spending by category</h2></div><div class="c" style="padding:4px 16px">${cats.length?cats.map(([name,value])=>`<div style="padding:12px 0;border-bottom:1px solid var(--bd)"><div class="sp"><b style="font-weight:500">${esc(name)}</b><b class="ce">${hb(value)}</b></div><div class="bar"><i style="width:${value/max*100}%;background:var(--exp);opacity:.8"></i></div><div class="mu">${ex>0?Math.round(value/ex*100):0}% of monthly expenses</div></div>`).join(''):'<div class="em">No expenses recorded for this month.</div>'}</div><div class="sec"><h2>Top spending</h2></div><div class="c">${cats.length?`<b>${esc(cats[0][0])}</b><p class="mu" style="margin-top:4px">${hb(cats[0][1])} · ${ex?Math.round(cats[0][1]/ex*100):0}% of expenses</p>`:'<div class="em">No spending data yet.</div>'}</div>${comparison}${annualSection}`;
+}
+
+function recurringSummary(){
+ const key=TODAY.slice(0,7),day=Number(TODAY.slice(8,10));
+ const due=R.filter(x=>x.active!==false&&x.lastLogged!==key&&Number(x.day)<=day);
+ if(!R.length)return `<div class="em" style="padding:14px 0">No recurring transactions yet.</div><button class="b s" style="width:100%;margin:8px 0" onclick="recurringForm()">Add recurring transaction</button>`;
+ return `${due.length?`<div class="mu" style="padding:10px 0">${due.length} transaction(s) ready to record this month.</div>`:'<div class="mu" style="padding:10px 0">No transactions due to record today.</div>'}<button class="b s" style="width:100%;margin:4px 0 10px" onclick="recurringPage()">Open recurring transactions</button>`;
+}
+function recurringPage(){
+ tab='prof';
+ const key=TODAY.slice(0,7),day=Number(TODAY.slice(8,10));
+ const items=R.map((x,i)=>({...x,i,due:x.active!==false&&x.lastLogged!==key&&Number(x.day)<=day}));
+ $('#app').innerHTML=`<div class="top"><button class="b s" onclick="prof()">← Profile</button><h1>Recurring</h1><button class="b p" onclick="recurringForm()">＋ Add</button></div><p class="mu">Monthly entries are reminders only. They are added to your transaction history when you choose to record them.</p><div class="c" style="padding:4px 16px">${items.length?items.map(x=>`<div class="r"><span class="t"><b>${esc(x.name)}</b><span class="mu">${x.type==='i'?'Income':'Expense'} · ${esc(x.cat)} · day ${x.day} · ${hb(x.amt)}</span><span class="mu">${x.due?'Ready to record':x.lastLogged===key?'Recorded this month':x.active===false?'Paused':'Not due yet'}</span></span>${x.due?`<button class="b p" onclick="recordRecurring(${x.i})">Record</button>`:`<button class="b s" onclick="editRecurring(${x.i})">Edit</button>`}</div>`).join(''):'<div class="em" style="padding:18px 0">No recurring transactions yet.</div>'}</div>`;
+}
+function recurringForm(i=null){
+ const x=i===null?{name:'',amt:'',type:'e',cat:'',day:1}:R[i];
+ ft=x.type;
+ sh(`<div class="hd"><h2>${i===null?'New recurring transaction':'Edit recurring transaction'}</h2><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div><label>Name</label><input id="rn" class="in" value="${esc(x.name)}" placeholder="e.g. Monthly allowance"><label>Type</label><div class="seg" id="rsg"><button class="i ${ft==='i'?'on':''}" onclick="rst('i')">Income</button><button class="e ${ft==='e'?'on':''}" onclick="rst('e')">Expense</button></div><label>Amount</label><div class="amt"><span>Rp</span><input id="ra" class="in" inputmode="numeric" value="${x.amt}"></div><label>Category</label><select id="rc" class="in">${cats(x.cat)}</select><label>Day of month</label><input id="rd" class="in" type="number" min="1" max="28" value="${x.day}"><button class="b p" style="width:100%;margin-top:18px" onclick="saveRecurring(${i===null?'null':i})">Save schedule</button>${i!==null?`<button class="b d" style="width:100%;margin-top:8px" onclick="deleteRecurring(${i})">Delete schedule</button>`:''}`);
+}
+function saveRecurring(i){const name=$('#rn').value.trim(),amt=Number($('#ra').value.replace(/\D/g,'')),day=Number($('#rd').value);if(!name)return toast('Enter a name');if(!Number.isFinite(amt)||amt<=0)return toast('Enter an amount greater than zero');if(!Number.isInteger(day)||day<1||day>28)return toast('Choose a day from 1 to 28');const o={name,amt,type:ft,cat:$('#rc').value,day,active:true,lastLogged:i===null?'':R[i].lastLogged||''};if(i===null)R.push(o);else R[i]=o;saveData();cl();recurringPage();toast('Schedule saved')}
+function rst(t){ft=t;$('#rsg').innerHTML=`<button class="i ${ft==='i'?'on':''}" onclick="rst('i')">Income</button><button class="e ${ft==='e'?'on':''}" onclick="rst('e')">Expense</button>`;$('#rc').innerHTML=cats('')}
+function editRecurring(i){recurringForm(i)}
+function deleteRecurring(i){if(!confirm('Delete this recurring schedule?'))return;R.splice(i,1);saveData();recurringPage();toast('Schedule deleted')}
+function recordRecurring(i){const x=R[i],key=TODAY.slice(0,7);if(!x||x.lastLogged===key)return toast('Already recorded this month');T.push({id:nid++,type:x.type,amt:Number(x.amt),cat:x.cat,date:TODAY,desc:x.name});x.lastLogged=key;saveData();recurringPage();toast('Transaction recorded')}
+
+function cats(s){const base=ft==='i'?CI:CE,extra=ft==='i'?customIncomeCats:customExpenseCats,all=[...base,...extra.filter(x=>!base.includes(x))];return all.map(c=>`<option value="${esc(c)}" ${c==s?'selected':''}>${esc(c)}</option>`).join('')}
+function categoryPage(){
+ const renderGroup=(type,defaults,custom)=>`<div class="sec"><h2>${type==='i'?'Income':'Expense'} categories</h2><button class="b s" onclick="addCategory('${type}')">＋ Add</button></div><div class="c" style="padding:4px 16px">${[...defaults,...custom].map((name,index)=>`<div class="r"><span class="t"><b>${esc(name)}</b><span class="mu">${defaults.includes(name)?'Default category':'Custom category'}</span></span>${defaults.includes(name)?'<span class="mu">Default</span>':`<button class="b s" onclick="removeCategory('${type}',${index-defaults.length})">Remove</button>`}</div>`).join('')}</div>`;
+ $('#app').innerHTML=`<div class="top"><button class="b s" onclick="prof()">← Profile</button><h1>Categories</h1></div><p class="mu">Create your own categories to organize transactions. Default categories cannot be removed.</p>${renderGroup('i',CI,customIncomeCats)}${renderGroup('e',CE,customExpenseCats)}`;
+}
+function addCategory(type){const name=prompt(`New ${type==='i'?'income':'expense'} category name:`);if(name===null)return;const clean=name.trim().replace(/\s+/g,' ');if(!clean)return toast('Enter a category name');if(clean.length>24)return toast('Use 24 characters or fewer');const defaults=type==='i'?CI:CE,arr=type==='i'?customIncomeCats:customExpenseCats;if([...defaults,...arr].some(x=>x.toLowerCase()===clean.toLowerCase()))return toast('Category already exists');arr.push(clean);saveData();categoryPage();toast('Category added')}
+function removeCategory(type,index){const arr=type==='i'?customIncomeCats:customExpenseCats,name=arr[index];if(!name)return;const used=T.some(x=>x.type===type&&x.cat===name)||R.some(x=>x.type===type&&x.cat===name);if(used)return toast('This category is used by saved transactions or schedules');if(!confirm(`Remove category \"${name}\"?`))return;arr.splice(index,1);saveData();categoryPage();toast('Category removed')}
+function segs(){return `<button class="i ${ft=='i'?'on':''}" onclick="st('i')">Income</button><button class="e ${ft=='e'?'on':''}" onclick="st('e')">Expense</button>`}
+function st(t){ft=t;$('#sg').innerHTML=segs();$('#fc').innerHTML=cats()}
+function txForm(id,date,type){const x=id?T.find(t=>t.id==id):null;eid=id||null;ft=x?x.type:(type||'e');
+ sh(`<div class="hd"><h2>${x?'Edit transaction':'Add transaction'}</h2><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div>
+ <div class="seg" id="sg">${segs()}</div>
+ <label>Amount</label><div class="amt"><span>Rp</span><input id="fa" class="in" inputmode="numeric" placeholder="0" value="${x?x.amt:''}"></div>
+ <label>Category</label><select id="fc" class="in">${cats(x&&x.cat)}</select>
+ <label>Date</label><input id="fd" type="date" class="in" max="${TODAY}" value="${x?x.date:(date||TODAY)}">
+ <label>Description</label><input id="fe" class="in" placeholder="e.g. Lunch with friends" value="${x?esc(x.desc):''}">
+ <button class="b p" style="width:100%;margin-top:18px" onclick="saveTx()">Save transaction</button>`)}
+function saveTx(){const a=parseInt($('#fa').value.replace(/\D/g,''))||0,d=$('#fd').value;
+ if(!a){$('#fa').style.borderColor='var(--exp)';return toast('Enter an amount greater than zero')}
+ if(!d){$('#fd').style.borderColor='var(--exp)';return toast('Choose a transaction date')}
+ if(d>TODAY){$('#fd').style.borderColor='var(--exp)';return toast('Transaction date cannot be in the future')}
+ const o={type:ft,amt:a,cat:$('#fc').value,date:d,desc:$('#fe').value.trim()||$('#fc').value},ed=eid;
+ if(ed)Object.assign(T.find(t=>t.id==ed),o);else T.push({id:nid++,...o});saveData();cl();render();toast(ed?'Transaction updated':'Transaction saved')}
+function det(id){const x=T.find(t=>t.id==id);
+ sh(`<div class="hd"><h2>Transaction</h2><button class="xb" onclick="cl()">${I(IC.x,18)}</button></div>
+ <div class="c" style="text-align:center"><span class="ri ${x.type}" style="margin:0 auto 10px">${I(x.type=='i'?IC.up:IC.down,18)}</span><div class="sf ${x.type=='i'?'ci':'ce'}" style="font-size:30px">${x.type=='i'?'+':'−'}${hb(x.amt)}</div><div style="margin-top:4px">${esc(x.desc)}</div></div>
+ <div class="c" style="margin-top:10px;padding:4px 16px">${[['Type',x.type=='i'?'Income':'Expense'],['Category',x.cat],['Date',fd(x.date)]].map(r=>`<div class="r" style="cursor:default;min-height:48px"><span class="mu">${r[0]}</span><b style="margin-left:auto;font-weight:500">${r[1]}</b></div>`).join('')}</div>
+ <div class="g g2" style="margin-top:16px"><button class="b s" onclick="txForm(${id})">Edit</button><button class="b e" onclick="ask(${id})">Delete</button></div>`)}
+function ask(id){sh(`<h2>Delete transaction?</h2><p class="mu" style="margin:8px 0 18px">This will permanently remove it and update your balance. This can’t be undone.</p><div class="g g2"><button class="b s" onclick="cl()">Cancel</button><button class="b d" onclick="del(${id})">Delete</button></div>`,true)}
+function del(id){T=T.filter(t=>t.id!=id);saveData();cl();render();toast('Transaction deleted')}
+loadData();
+if(!localStorage.getItem(STORAGE_KEY))saveData();
+render();
+</script></body></html>
