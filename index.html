@@ -99,6 +99,44 @@ nav .ic{padding-left:clamp(8px,3vw,16px);padding-right:clamp(8px,3vw,16px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
+
+/* v1.42 dark mode */
+:root[data-theme="dark"]{--sage:#9CAF98;--dg:#A9BDA5;--iv:#171D19;--mb:#81968D;--bg:#303A32;--inc:#91BD91;--exp:#D58A72;--ink:#E7EDE6;--mut:#A2ADA2;--bd:#39443B;color-scheme:dark}
+:root[data-theme="dark"] body{background:#111713;color:var(--ink)}
+:root[data-theme="dark"] #app{background:var(--iv)}
+:root[data-theme="dark"] .c,:root[data-theme="dark"] .in,:root[data-theme="dark"] .b.s,:root[data-theme="dark"] .xb,:root[data-theme="dark"] nav,:root[data-theme="dark"] .seg button.on{background:#222B24;color:var(--ink);border-color:var(--bd)}
+:root[data-theme="dark"] .b.p{background:#536D57;color:#fff}
+:root[data-theme="dark"] .b.i,:root[data-theme="dark"] .ri.i{background:#293D2D;color:#A7D2A7}
+:root[data-theme="dark"] .b.e,:root[data-theme="dark"] .ri.e{background:#432F29;color:#E6A18A}
+:root[data-theme="dark"] .bal{background:#344A38;color:#F4F7F1}
+:root[data-theme="dark"] .bar{background:#343B33}
+:root[data-theme="dark"] .milestone{background:#29332B;color:var(--mut);border-color:var(--bd)}
+:root[data-theme="dark"] .milestone.reached{background:#304334;color:#C1D8BD;border-color:#435A45}
+:root[data-theme="dark"] .milestone.next{color:#C1D8BD}
+:root[data-theme="dark"] .seg{background:#303930}
+:root[data-theme="dark"] .seg button{color:var(--mut)}
+:root[data-theme="dark"] .seg button.on{background:#435347;color:#F3F6F0}
+:root[data-theme="dark"] .sh{background:#1D251F}
+:root[data-theme="dark"] .bd{background:rgba(0,0,0,.68)}
+:root[data-theme="dark"] nav{border-color:var(--bd)}
+:root[data-theme="dark"] nav .on{color:#C4D8C0}
+:root[data-theme="dark"] nav .on .ic{background:rgba(156,175,152,.2)}
+:root[data-theme="dark"] .dy{color:var(--ink)}
+:root[data-theme="dark"] .dy.td{color:#C5DCC0}
+:root[data-theme="dark"] .dy.sel{background:#536D57;color:#fff}
+:root[data-theme="dark"] .dy.sel .gi{background:#A8D3A8}
+:root[data-theme="dark"] .dy.sel .ge{background:#F0B8A4}
+:root[data-theme="dark"] .tg{background:#485149}
+:root[data-theme="dark"] .tg.on{background:var(--sage)}
+:root[data-theme="dark"] .tg:after{background:#F5F5EF}
+:root[data-theme="dark"] .xb{background:#29332B}
+:root[data-theme="dark"] .av{background:#344A38;color:#D5E4D0}
+:root[data-theme="dark"] .r{border-bottom-color:var(--bd)}
+:root[data-theme="dark"] select option{background:#222B24;color:var(--ink)}
+:root[data-theme="dark"] input::placeholder{color:#879388}
+:root[data-theme="dark"] .dy.td{box-shadow:inset 0 0 0 1px var(--sage)}
+@media(min-width:700px){:root[data-theme="dark"] body{background:#111713}:root[data-theme="dark"] #app{box-shadow:0 0 0 1px var(--bd),0 24px 60px rgba(0,0,0,.25)}}
+
 </style></head><body>
 <div id="app"></div><nav id="nav"></nav><div id="sheet"></div><div id="toast"></div>
 <script>
@@ -112,31 +150,9 @@ const $=s=>document.querySelector(s);
 const I=(p,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const IC={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/>',goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',up:'<path d="M12 19V5m-6 6 6-6 6 6"/>',down:'<path d="M12 5v14m-6-6 6 6 6-6"/>',l:'<path d="m15 6-6 6 6 6"/>',r:'<path d="m9 6 6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
 const STORAGE_KEY='nanti.app.v1';
-let T=[
-{id:1,type:'i',amt:8500000,cat:'Salary',date:'2026-12-01',desc:'Monthly salary'},
-{id:2,type:'e',amt:1200000,cat:'Bills',date:'2026-12-01',desc:'Boarding house rent'},
-{id:3,type:'e',amt:45000,cat:'Food',date:'2026-12-02',desc:'Nasi goreng & es teh'},
-{id:4,type:'e',amt:18000,cat:'Transport',date:'2026-12-02',desc:'Commuter line top-up'},
-{id:5,type:'i',amt:750000,cat:'Freelance',date:'2026-12-03',desc:'Logo design project'},
-{id:6,type:'e',amt:128000,cat:'Shopping',date:'2026-12-03',desc:'Notebook & pens'},
-{id:7,type:'e',amt:62000,cat:'Food',date:'2026-12-04',desc:'Groceries at Indomaret'},
-{id:8,type:'e',amt:350000,cat:'Bills',date:'2026-12-04',desc:'Internet & electricity'},
-{id:9,type:'e',amt:25000,cat:'Transport',date:'2026-12-04',desc:'Ojek online ride'},
-{id:10,type:'i',amt:8500000,cat:'Salary',date:'2026-11-01',desc:'Monthly salary'},
-{id:11,type:'e',amt:1200000,cat:'Bills',date:'2026-11-01',desc:'Boarding house rent'},
-{id:12,type:'e',amt:340000,cat:'Food',date:'2026-11-08',desc:'Weekend dining out'},
-{id:13,type:'i',amt:500000,cat:'Gift',date:'2026-11-14',desc:'Birthday gift from family'},
-{id:14,type:'e',amt:275000,cat:'Health',date:'2026-11-17',desc:'Pharmacy & vitamins'},
-{id:15,type:'i',amt:1200000,cat:'Freelance',date:'2026-11-20',desc:'Website mockup project'},
-{id:16,type:'e',amt:450000,cat:'Shopping',date:'2026-11-22',desc:'Sneakers'},
-{id:17,type:'e',amt:95000,cat:'Transport',date:'2026-11-25',desc:'Intercity train ticket'},
-{id:18,type:'e',amt:180000,cat:'Food',date:'2026-11-28',desc:'Monthly groceries'}];
-let G=[
-{name:'Emergency Fund',target:30000000,saved:18000000,date:'2027-06-30',desc:'Six months of living costs, kept safe.'},
-{name:'New Laptop',target:18000000,saved:7200000,date:'2027-03-31',desc:'A reliable laptop for freelance work.'},
-{name:'Personal Savings',target:10000000,saved:6400000,date:'2027-12-31',desc:'A steady stash for whatever comes.'},
-{name:'Future Plans',target:50000000,saved:9500000,date:'2028-12-31',desc:'Further studies or a first home deposit.'}];
-let R=[],C=[],P={hide:false,notif:true,weekly:true,lock:false,goalAlerts:true},tab='home',F={q:'',type:'all',cat:'all',range:'all',from:'',to:'',sort:'new'},cm={y:NOW.getFullYear(),m:NOW.getMonth()},sel=TODAY,ft='e',eid=null,nid=100,openingBalance=22400000;
+let T=[];
+let G=[];
+let R=[],C=[],P={hide:false,notif:true,weekly:true,lock:false,goalAlerts:true},tab='home',F={q:'',type:'all',cat:'all',range:'all',from:'',to:'',sort:'new'},cm={y:NOW.getFullYear(),m:NOW.getMonth()},sel=TODAY,ft='e',eid=null,nid=1,openingBalance=0;
 function saveData(){
  try{
   const data={version:1,T,G,R,C,P,nid,openingBalance,customIncomeCats,customExpenseCats,savedAt:new Date().toISOString()};
@@ -148,6 +164,12 @@ function saveData(){
   return false;
  }
 }
+function applyTheme(){
+ const theme=P.dark?'dark':'light';
+ document.documentElement.dataset.theme=theme;
+ document.documentElement.style.colorScheme=theme;
+}
+function setTheme(dark){P.dark=!!dark;applyTheme();saveData();prof()}
 function loadData(){
  try{
   const raw=localStorage.getItem(STORAGE_KEY);
@@ -156,13 +178,22 @@ function loadData(){
   if(!Array.isArray(data.T)||!Array.isArray(data.G))throw new Error('Format data tidak valid');
   T=data.T;
   G=data.G;
+  // Remove only the exact built-in sample records from earlier versions; keep any user-created records.
+  const demoIds=new Set(Array.from({length:18},(_,i)=>i+1));
+  const demoDescriptions=new Set(['Monthly salary','Boarding house rent','Nasi goreng & es teh','Commuter line top-up','Logo design project','Notebook & pens','Groceries at Indomaret','Internet & electricity','Ojek online ride','Weekend dining out','Birthday gift from family','Pharmacy & vitamins','Website mockup project','Sneakers','Intercity train ticket','Monthly groceries']);
+  const isOldDemo=T.length>=18 && [...demoIds].every(id=>T.some(x=>Number(x.id)===id)) && T.filter(x=>demoIds.has(Number(x.id))).every(x=>demoDescriptions.has(x.desc));
+  if(isOldDemo) T=T.filter(x=>!demoIds.has(Number(x.id)));
+  const demoGoals=[['Emergency Fund',30000000,18000000],['New Laptop',18000000,7200000],['Personal Savings',10000000,6400000],['Future Plans',50000000,9500000]];
+  G=G.filter(g=>!demoGoals.some(([name,target,saved])=>g.name===name&&Number(g.target)===target&&Number(g.saved)===saved));
+  if(Number(data.openingBalance)===22400000 && isOldDemo) data.openingBalance=0;
+
   R=Array.isArray(data.R)?data.R:[];
   C=Array.isArray(data.C)?data.C:[];
   customIncomeCats=Array.isArray(data.customIncomeCats)?data.customIncomeCats.filter(x=>typeof x==='string'):[];
   customExpenseCats=Array.isArray(data.customExpenseCats)?data.customExpenseCats.filter(x=>typeof x==='string'):[];
   P={...P,...(data.P||{})};
-  nid=Number(data.nid)||Math.max(100,...T.map(x=>Number(x.id)||0))+1;
-  openingBalance=Number(data.openingBalance??22400000);
+  nid=Number(data.nid)||Math.max(0,...T.map(x=>Number(x.id)||0))+1;
+  openingBalance=Number(data.openingBalance??0);
   return true;
  }catch(e){
   console.error('Could not load saved data:',e);
@@ -577,8 +608,8 @@ function restoreBackup(input){
    if(data.R!==undefined&&(!Array.isArray(data.R)||!data.R.every(x=>x&&typeof x==='object')))throw new Error('Invalid recurring transactions');
    if(data.C!==undefined&&(!Array.isArray(data.C)||!data.C.every(x=>x&&typeof x==='object'&&typeof x.name==='string')))throw new Error('Invalid challenges');
    if(!confirm('Restore this backup? Current app data will be replaced.'))return;
-   T=data.T;G=data.G;R=Array.isArray(data.R)?data.R:[];C=Array.isArray(data.C)?data.C:[];customIncomeCats=Array.isArray(data.customIncomeCats)?data.customIncomeCats.filter(x=>typeof x==='string'):[];customExpenseCats=Array.isArray(data.customExpenseCats)?data.customExpenseCats.filter(x=>typeof x==='string'):[];P={...P,...data.P};nid=Number(data.nid)||Math.max(100,...T.map(x=>Number(x.id)||0))+1;
-   openingBalance=Number(data.openingBalance??22400000);
+   T=data.T;G=data.G;R=Array.isArray(data.R)?data.R:[];C=Array.isArray(data.C)?data.C:[];customIncomeCats=Array.isArray(data.customIncomeCats)?data.customIncomeCats.filter(x=>typeof x==='string'):[];customExpenseCats=Array.isArray(data.customExpenseCats)?data.customExpenseCats.filter(x=>typeof x==='string'):[];P={...P,...data.P};nid=Number(data.nid)||Math.max(0,...T.map(x=>Number(x.id)||0))+1;
+   openingBalance=Number(data.openingBalance??0);
    if(!saveData())return;
    render();toast('Backup restored');
   }catch(e){console.error('Backup restore failed:',e);toast('Backup tidak valid atau rusak')}
@@ -589,14 +620,15 @@ function restoreBackup(input){
 function prof(){
  $('#app').innerHTML=`<div class="top"><h1>Profile</h1></div>
  <div class="sec"><h2>Insights</h2><a onclick="analyticsPage()">View report →</a></div><div class="c" style="padding:4px 16px"><div class="r" onclick="analyticsPage()"><span class="t"><b>Financial statistics</b><span class="mu">Monthly cash flow and spending categories</span></span><b>→</b></div></div>
- <div class="c sp" style="justify-content:flex-start;gap:14px"><span class="av" style="width:56px;height:56px;font-size:22px">N</span><div><b class="sf" style="font-size:18px">Nadia Rahma</b><div class="mu">nadia.rahma@email.com</div><div class="mu">Saving since March 2026</div></div></div>
+ <div class="c sp" style="justify-content:flex-start;gap:14px"><span class="av" style="width:56px;height:56px;font-size:22px">n.</span><div><b class="sf" style="font-size:18px">nanti.</b><div class="mu">Today, for Tomorrow.</div></div></div>
  <div class="sec"><h2>General</h2></div><div class="c" style="padding:4px 16px"><div class="r" style="cursor:default"><span class="t"><b>Currency</b><span class="mu">Indonesian Rupiah</span></span><b style="color:var(--dg)">IDR</b></div></div>
  <div class="sec"><h2>Data management</h2></div><div class="c" style="padding:4px 16px">${nr('Export transaction history',T.length+' transactions · CSV','exportCSV()')}${nr('Download backup','Save all app data as a JSON file','downloadBackup()')}${nr('Restore backup','Import a previous JSON backup','chooseBackup()')}<input id="backupFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(this)"></div>
  <div class="sec"><h2>Categories</h2><a onclick="categoryPage()">Manage</a></div><div class="c" style="padding:4px 16px"><div class="r" onclick="categoryPage()"><span class="t"><b>Custom transaction categories</b><span class="mu">Add categories for income and expenses</span></span><b>→</b></div></div>
  <div class="sec"><h2>Recurring transactions</h2><a onclick="recurringPage()">Manage</a></div><div class="c" style="padding:4px 16px">${recurringSummary()}</div>
+ <div class="sec"><h2>Appearance</h2></div><div class="c" style="padding:4px 16px"><div class="r" style="cursor:default"><span class="t"><b>Dark mode</b><span class="mu">Use a darker color theme across nanti.</span></span><button class="tg ${P.dark?'on':''}" onclick="setTheme(!P.dark)" aria-label="Toggle dark mode" aria-pressed="${!!P.dark}"></button></div></div>
  <div class="sec"><h2>App preferences</h2></div><div class="c" style="padding:4px 16px">${tg('notif','Reminders','Nudge me to log daily spending')}${tg('weekly','Weekly summary','Every Sunday evening')}${tg('goalAlerts','Goal deadline alerts','Show upcoming and overdue goals on Home')}</div>
  <div class="sec"><h2>Privacy</h2></div><div class="c" style="padding:4px 16px">${tg('hide','Hide balances','Mask amounts on Home and Goals')}${tg('lock','App lock','Require Face ID to open nanti.')}</div>
- <p class="mu" style="text-align:center;margin-top:26px"><span class="sf" style="font-size:16px;color:var(--ink)">nanti<span style="color:var(--sage)">.</span></span><br>Today, for Tomorrow. · v1.40</p>`}
+ <p class="mu" style="text-align:center;margin-top:26px"><span class="sf" style="font-size:16px;color:var(--ink)">nanti<span style="color:var(--sage)">.</span></span><br>Today, for Tomorrow. · v1.42</p>`}
 
 
 function analyticsPage(){
@@ -672,7 +704,9 @@ function det(id){const x=T.find(t=>t.id==id);
  <div class="g g2" style="margin-top:16px"><button class="b s" onclick="txForm(${id})">Edit</button><button class="b e" onclick="ask(${id})">Delete</button></div>`)}
 function ask(id){sh(`<h2>Delete transaction?</h2><p class="mu" style="margin:8px 0 18px">This will permanently remove it and update your balance. This can’t be undone.</p><div class="g g2"><button class="b s" onclick="cl()">Cancel</button><button class="b d" onclick="del(${id})">Delete</button></div>`,true)}
 function del(id){T=T.filter(t=>t.id!=id);saveData();cl();render();toast('Transaction deleted')}
+const hadStoredData=!!localStorage.getItem(STORAGE_KEY);
 loadData();
-if(!localStorage.getItem(STORAGE_KEY))saveData();
+if(!hadStoredData || true)saveData();
+applyTheme();
 render();
 </script></body></html>
